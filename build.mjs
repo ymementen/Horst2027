@@ -71,6 +71,7 @@ function page({ file, title, bg = 'green', current = '', body, desc }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
+<meta name="claude:search" content="Colourful sticker-style festival website for a fictional arts and music festival in May 2027. Browse the line-up, arts list, timetable, FAQ and practical info; stickers can be dragged around. Gradient backgrounds in green, purple-blue and red-orange with black outlined lettering.">
 <meta name="description" content="${esc(desc || site.theme)}">
 <meta name="theme-color" content="#73f5b6">
 <link rel="icon" href="img/favicon.png">
