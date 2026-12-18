@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Objekt | Horst 2027</title>
-<meta name="claude:search" content="Colourful sticker-style festival website for a fictional arts and music festival in May 2027. Browse the line-up, arts list, timetable, FAQ and practical info; stickers can be dragged around. Gradient backgrounds in green, purple-blue and red-orange with black outlined lettering.">
+<meta name="claude:search" content="Raw but professional festival website for a fictional arts and music festival in May 2027: black header bar, stacked colour bands for the line-up, tile wall for the arts programme, sticker lettering on green, purple-blue and red-orange gradients.">
 <meta name="description" content="Berlijnse dj en producer TJ Hertz. Zijn sets zijn precies, bas-zwaar en altijd een beetje buiten het hokje.">
-<meta name="theme-color" content="#73f5b6">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="img/favicon.png">
-<link rel="preload" href="fonts/archivo-latin-wdth-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.className='js'</script>
 <script src="main.js" defer></script>
@@ -18,50 +18,50 @@
 
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Horst Festival, home"><img src="img/horst-yellow.webp" alt="Horst Festival" width="711" height="210"></a>
+  <a class="logo" href="index.html" aria-label="Horst Festival, home"><img src="img/horst-yellow.webp" alt="Horst Festival" width="150" height="44"></a>
   <nav id="nav" class="nav" aria-label="Hoofdmenu">
     <ul>
-      <li><a class="nav-sticker c-lime" style="--r:1.6666666666666667deg" href="index.html">home</a></li>
-      <li><a class="nav-sticker c-orange" style="--r:5deg" href="index.html#arts">arts</a></li>
-      <li><a class="nav-sticker c-yellow is-current" style="--r:-3.3333333333333335deg" href="index.html#music" aria-current="page">music</a></li>
-      <li><a class="nav-sticker c-cyan" style="--r:0deg" href="index.html#practical">practical</a></li>
-      <li><a class="nav-sticker c-white" style="--r:3.3333333333333335deg" href="about.html">about</a></li>
+      <li><a class="nav-link" style="--c:var(--yellow)" href="index.html#arts">arts</a></li>
+      <li><a class="nav-link is-current" style="--c:var(--cyan)" href="index.html#music" aria-current="page">music</a></li>
+      <li><a class="nav-link" style="--c:var(--lime)" href="index.html#practical">practical</a></li>
+      <li><a class="nav-link" style="--c:var(--magenta)" href="about.html">about</a></li>
     </ul>
   </nav>
+  <a class="ticket" href="index.html#tickets">TICKET</a>
   <button class="burger" aria-expanded="false" aria-controls="nav"><span class="burger-open">MENU</span><span class="burger-close">SLUIT</span></button>
-  <a class="ticket" href="index.html#tickets"><svg class="star " viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0.0,-49.0 8.9,-39.0 21.3,-44.1 24.9,-31.3 38.3,-30.6 36.0,-17.4 47.8,-10.9 40.0,-0.0 47.8,10.9 36.0,17.4 38.3,30.6 24.9,31.3 21.3,44.1 8.9,39.0 0.0,49.0 -8.9,39.0 -21.3,44.1 -24.9,31.3 -38.3,30.6 -36.0,17.4 -47.8,10.9 -40.0,0.0 -47.8,-10.9 -36.0,-17.4 -38.3,-30.6 -24.9,-31.3 -21.3,-44.1 -8.9,-39.0"/></svg><span>TICKET</span></a>
 </header>
 <main id="main">
 
-<article class="detail" data-bg="red">
-  <p class="crumb reveal"><a class="btn small" href="index.html#music">← line-up</a></p>
-  <div class="detail-grid">
-    <div class="detail-art">
-      <img class="st slap big-st" data-drag style="--r:-3deg" src="img/objekt.webp" alt="Objekt" width="1400" height="590" loading="eager">
-      <ul class="tags"><li class="tag" style="--r:-2deg;--fill:var(--lime)">bass</li><li class="tag" style="--r:2deg;--fill:var(--orange)">electro</li><li class="tag" style="--r:6deg;--fill:var(--yellow)">techno</li></ul>
+<article data-bg="red">
+  
+<div class="page-bar" style="--fill:var(--cyan)"><div class="wrap"><h1 class="page-title display">Objekt</h1></div></div>
+  <div class="wrap detail">
+    <p class="crumb"><a class="btn light" href="index.html#music">← line-up</a></p>
+    <div class="detail-grid">
+      <div>
+        <div class="panel slap" style="--bg:var(--cyan)"><img src="img/objekt.webp" alt="Objekt" width="1400" height="590" loading="eager"></div>
+        <ul class="tags"><li class="tag" style="--bg:var(--lime)">bass</li><li class="tag" style="--bg:var(--cyan)">electro</li><li class="tag" style="--bg:var(--orange)">techno</li></ul>
+      </div>
+      <div class="detail-text">
+        <p class="lead reveal">Berlijnse dj en producer TJ Hertz. Zijn sets zijn precies, bas-zwaar en altijd een beetje buiten het hokje.</p>
+        <dl class="info reveal"><div><dt class="label">Dag</dt><dd>za 8 mei</dd></div><div><dt class="label">Uur</dt><dd>23:30 – 01:00</dd></div><div><dt class="label">Stage</dt><dd>Hal</dd></div></dl>
+        <div class="paper reveal"><p>Objekt is de artiestennaam van TJ Hertz, dj en producer in Berlijn. Hij staat bekend om releases op het label PAN en om sets waarin techno, bass en electro door elkaar lopen zonder dat het ooit rommelig wordt.</p><p>Op Horst sluit hij de zaterdag af in de Hal. Verwacht een set die draait om textuur: korte ritmes, scherpe geluiden en een vloer die nooit stilstaat. TODO: bio controleren en aanvullen met de officiële tekst.</p></div>
+        <p class="row"><a class="btn" href="timetable.html">Timetable →</a></p>
+      </div>
     </div>
-    <div class="detail-text">
-      <h1 class="sr-only">Objekt</h1>
-      <p class="lead fx2 reveal" style="--r:1deg">Berlijnse dj en producer TJ Hertz. Zijn sets zijn precies, bas-zwaar en altijd een beetje buiten het hokje.</p>
-      <ul class="setinfo reveal" style="--r:-1.5deg">
-        <li><span>Dag</span><b>za 8 mei</b></li>
-        <li><span>Uur</span><b>23:30 – 01:00</b></li>
-        <li><span>Stage</span><b>Hal</b></li>
-      </ul>
-      <div class="sticker-card reveal" style="--r:.8deg"><p>Objekt is de artiestennaam van TJ Hertz, dj en producer in Berlijn. Hij staat bekend om releases op het label PAN en om sets waarin techno, bass en electro door elkaar lopen zonder dat het ooit rommelig wordt.</p><p>Op Horst sluit hij de zaterdag af in de Hal. Verwacht een set die draait om textuur: korte ritmes, scherpe geluiden en een vloer die nooit stilstaat. TODO: bio controleren en aanvullen met de officiële tekst.</p></div>
-      <p class="row"><a class="btn" href="timetable.html">Timetable</a></p>
-    </div>
+    <a class="nextlink reveal" style="--bg:var(--yellow)" href="brodinski.html"><span class="label">volgende</span><img src="img/brodinski.webp" alt="Brodinski" width="1400" height="285" loading="lazy"><span class="arrow">→</span></a>
   </div>
-  <a class="nextlink reveal" href="brodinski.html" style="--r:2deg"><span>volgende</span><img class="st inl"  style="" src="img/brodinski.webp" alt="Brodinski" width="1400" height="285" loading="lazy"><span class="arrow">→</span></a>
 </article>
 </main>
 
 <footer class="foot">
-  <img class="foot-logo" src="img/horst-trio.webp" alt="" width="465" height="531" loading="lazy">
-  <div class="foot-card sticker-card" style="--r:-1.5deg">
-    <p><strong>Horst Arts &amp; Music Festival</strong><br>donderdag 6 – zaterdag 8 mei 2027<br>Asiat park, Vilvoorde</p>
-    <p class="foot-links"><a href="timetable.html">Timetable</a> · <a href="faq.html">FAQ</a> · <a href="about.html">About</a> · <a href="index.html#practical">Practical</a></p>
-    <p class="small">Schoolopdracht. Alle namen, uren en teksten met TODO zijn voorlopig.</p>
+  <div class="wrap">
+    <img class="foot-logo" src="img/horst-trio.webp" alt="" width="465" height="531" loading="lazy">
+    <div>
+      <p class="foot-big display">06–08.05.2027<br>Asiat park, Vilvoorde</p>
+      <p class="foot-links"><a href="index.html#music">Music</a><a href="index.html#arts">Arts</a><a href="timetable.html">Timetable</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="index.html#practical">Practical</a></p>
+    </div>
+    <p class="foot-small">Horst Arts &amp; Music Festival. Schoolopdracht: alle namen, uren en teksten met TODO zijn voorlopig.</p>
   </div>
 </footer>
 </body>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Horst Arts &amp; Music 2027 | 06–08.05.2027 Vilvoorde</title>
-<meta name="claude:search" content="Colourful sticker-style festival website for a fictional arts and music festival in May 2027. Browse the line-up, arts list, timetable, FAQ and practical info; stickers can be dragged around. Gradient backgrounds in green, purple-blue and red-orange with black outlined lettering.">
+<meta name="claude:search" content="Raw but professional festival website for a fictional arts and music festival in May 2027: black header bar, stacked colour bands for the line-up, tile wall for the arts programme, sticker lettering on green, purple-blue and red-orange gradients.">
 <meta name="description" content="Something is almost everything. Een geluid, een object, een sticker op je jas: op Horst kan bijna alles een ding worden. Drie dagen lang plakt Asiat park vol met muziek en kunst die in geen enkel hokje past.">
-<meta name="theme-color" content="#73f5b6">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="img/favicon.png">
-<link rel="preload" href="fonts/archivo-latin-wdth-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.className='js'</script>
 <script src="main.js" defer></script>
@@ -18,121 +18,129 @@
 
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Horst Festival, home"><img src="img/horst-yellow.webp" alt="Horst Festival" width="711" height="210"></a>
+  <a class="logo" href="index.html" aria-label="Horst Festival, home"><img src="img/horst-yellow.webp" alt="Horst Festival" width="150" height="44"></a>
   <nav id="nav" class="nav" aria-label="Hoofdmenu">
     <ul>
-      <li><a class="nav-sticker c-lime is-current" style="--r:1.6666666666666667deg" href="index.html" aria-current="page">home</a></li>
-      <li><a class="nav-sticker c-orange" style="--r:5deg" href="index.html#arts">arts</a></li>
-      <li><a class="nav-sticker c-yellow" style="--r:-3.3333333333333335deg" href="index.html#music">music</a></li>
-      <li><a class="nav-sticker c-cyan" style="--r:0deg" href="index.html#practical">practical</a></li>
-      <li><a class="nav-sticker c-white" style="--r:3.3333333333333335deg" href="about.html">about</a></li>
+      <li><a class="nav-link" style="--c:var(--yellow)" href="index.html#arts">arts</a></li>
+      <li><a class="nav-link" style="--c:var(--cyan)" href="index.html#music">music</a></li>
+      <li><a class="nav-link" style="--c:var(--lime)" href="index.html#practical">practical</a></li>
+      <li><a class="nav-link" style="--c:var(--magenta)" href="about.html">about</a></li>
     </ul>
   </nav>
+  <a class="ticket" href="index.html#tickets">TICKET</a>
   <button class="burger" aria-expanded="false" aria-controls="nav"><span class="burger-open">MENU</span><span class="burger-close">SLUIT</span></button>
-  <a class="ticket" href="index.html#tickets"><svg class="star " viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0.0,-49.0 8.9,-39.0 21.3,-44.1 24.9,-31.3 38.3,-30.6 36.0,-17.4 47.8,-10.9 40.0,-0.0 47.8,10.9 36.0,17.4 38.3,30.6 24.9,31.3 21.3,44.1 8.9,39.0 0.0,49.0 -8.9,39.0 -21.3,44.1 -24.9,31.3 -38.3,30.6 -36.0,17.4 -47.8,10.9 -40.0,0.0 -47.8,-10.9 -36.0,-17.4 -38.3,-30.6 -24.9,-31.3 -21.3,-44.1 -8.9,-39.0"/></svg><span>TICKET</span></a>
 </header>
 <main id="main">
 
-<section class="hero" data-bg="green" id="home">
-  <div class="stage" id="stage">
-    <img class="st slap" data-drag style="--x:47%;--y:0%;--w:52%;--r:-3deg;--mx:-3%;--my:19%;--mw:106%" src="img/something.webp" alt="Something" width="1400" height="502" loading="eager">
-    <img class="st st-logo slap" data-drag style="--x:0%;--y:2%;--w:44%;--r:-2deg;--mx:3%;--my:0%;--mw:94%" src="img/horst-blue.webp" alt="Horst Festival" width="711" height="211" loading="eager">
-    <img class="st slap" data-drag style="--x:53%;--y:29%;--w:34%;--r:4deg;--mx:30%;--my:34%;--mw:66%" src="img/is-almost.webp" alt="is almost" width="1400" height="472" loading="eager">
-    <img class="st slap" data-drag style="--x:54%;--y:53%;--w:42%;--r:-2deg;--mx:2%;--my:50%;--mw:96%" src="img/everything.webp" alt="Everything" width="1400" height="419" loading="eager">
-    <div class="datebox slap" data-drag style="--x:2%;--y:38%;--w:40%;--r:2deg;--mx:3%;--my:69%;--mw:94%">
-      <div class="db-row">
-        <span class="db-big fx" style="--fill:var(--orange)">6–8</span>
-        <span class="db-may">MAY</span>
-      </div>
-      <div class="db-row">
-        <span class="db-tile db-red">VILVOORDE</span>
-        <span class="db-tile db-script fx" style="--fill:var(--yellow)">Asiat park</span>
-      </div>
-      <span class="db-ribbon">☆☆☆ 2027 ☆☆☆</span>
+<section class="hero" data-bg="green" aria-label="Horst 2027">
+  <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Something is almost everything.</h1>
+  <div class="wall">
+    <div class="cell c-logo slap"><img src="img/horst-blue.webp" alt="Horst Festival" width="711" height="211" loading="eager"></div>
+    <div class="cell c-some slap" style="animation-delay:.08s"><img src="img/something.webp" alt="Something" width="1400" height="502" loading="eager"></div>
+    <div class="cell c-date slap" style="animation-delay:.16s">
+      <span class="date-big display">6–8</span>
+      <span class="date-sub"><b>MAY</b><span>2027</span><span>do · vr · za</span></span>
     </div>
-    <span class="burst b1" aria-hidden="true"><svg class="star " viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0.0,-49.0 8.9,-39.0 21.3,-44.1 24.9,-31.3 38.3,-30.6 36.0,-17.4 47.8,-10.9 40.0,-0.0 47.8,10.9 36.0,17.4 38.3,30.6 24.9,31.3 21.3,44.1 8.9,39.0 0.0,49.0 -8.9,39.0 -21.3,44.1 -24.9,31.3 -38.3,30.6 -36.0,17.4 -47.8,10.9 -40.0,0.0 -47.8,-10.9 -36.0,-17.4 -38.3,-30.6 -24.9,-31.3 -21.3,-44.1 -8.9,-39.0"/></svg></span>
-    <span class="burst b2" aria-hidden="true"><svg class="star " viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0.0,-49.0 8.9,-39.0 21.3,-44.1 24.9,-31.3 38.3,-30.6 36.0,-17.4 47.8,-10.9 40.0,-0.0 47.8,10.9 36.0,17.4 38.3,30.6 24.9,31.3 21.3,44.1 8.9,39.0 0.0,49.0 -8.9,39.0 -21.3,44.1 -24.9,31.3 -38.3,30.6 -36.0,17.4 -47.8,10.9 -40.0,0.0 -47.8,-10.9 -36.0,-17.4 -38.3,-30.6 -24.9,-31.3 -21.3,-44.1 -8.9,-39.0"/></svg></span>
+    <div class="cell c-almost slap" style="animation-delay:.24s"><img src="img/is-almost.webp" alt="is almost" width="1400" height="472" loading="eager"></div>
+    <div class="cell c-every slap" style="animation-delay:.32s"><img src="img/everything.webp" alt="Everything" width="1400" height="419" loading="eager"></div>
+    <div class="cell c-more slap" style="animation-delay:.4s"><img src="img/and-many-more.webp" alt="and many more" width="1400" height="1297" loading="eager"></div>
+    <div class="cell c-place slap" style="animation-delay:.48s">
+      <span class="place-big display">Vilvoorde <span>Asiat park</span></span>
+      <span class="place-small label"><span>Arts overdag</span><span>Music ’s nachts</span><span>3 dagen</span></span>
+    </div>
   </div>
-  <p class="hint"><span class="hint-fine">Klik om te plakken. Sleep om te verplaatsen.</span><span class="hint-touch">Tik om te plakken.</span></p>
 </section>
 
-<div class="tape" aria-hidden="true"><div class="tape-in"><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ </span></div></div>
+<div class="tapes" aria-hidden="true"><div class="tape "><div class="tape-in"><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span></div></div><div class="tape rev hollow"><div class="tape-in"><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span></div></div></div>
 
 <section class="theme" data-bg="green" aria-labelledby="theme-h">
-  <div class="sticker-card big reveal" style="--r:-1deg">
-    <h2 id="theme-h" class="eyebrow">Thema</h2>
-    <p class="theme-text">Something is almost everything. Een geluid, een object, een sticker op je jas: op Horst kan bijna alles een ding worden. Drie dagen lang plakt Asiat park vol met muziek en kunst die in geen enkel hokje past.</p>
+  <div class="wrap theme-grid">
+    <h2 id="theme-h" class="theme-title display reveal">Something is <i>almost</i> everything</h2>
+    <p class="theme-text reveal">Een geluid, een object, een sticker op je jas: op Horst kan bijna alles een ding worden. Drie dagen lang plakt Asiat park vol met muziek en kunst die in geen enkel hokje past.</p>
   </div>
 </section>
 
-<section class="sec music" id="music" data-bg="purple" aria-labelledby="music-h">
-  <div class="sec-head">
-    <h2 class="h-sticker fx reveal" style="--fill:var(--cyan);--r:-2deg"><span>MUSIC</span></h2>
-    <div class="sticker-card reveal" style="--r:1.5deg">
-      <p>Drie nachten lang draait alles om dansen. Van warme house en disco tot harde techno en bass: de line-up van Horst springt van hoek naar hoek. Klik op een sticker voor meer.</p>
-      <p><a class="btn" href="timetable.html">Timetable →</a></p>
+<section class="sec" id="music" data-bg="purple" aria-labelledby="music-h">
+  
+<div class="sec-bar" style="--fill:var(--cyan)"><div class="wrap">
+  <h2 id="music-h" class="sec-title display">MUSIC</h2>
+  <div class="sec-meta"><span class="label">01</span><span class="label">5 namen + many more</span><span class="label">do 6 · vr 7 · za 8 mei</span></div>
+</div></div>
+  <div class="wrap sec-intro">
+    <p class="reveal">Drie nachten lang draait alles om dansen. Van warme house en disco tot harde techno en bass: de line-up van Horst springt van hoek naar hoek. Klik op een naam voor meer.</p>
+    <p class="row reveal"><a class="btn" href="timetable.html">Timetable →</a></p>
+  </div>
+  <div class="bands">
+    <a class="band reveal" style="--bg:var(--cyan)" href="objekt.html" aria-label="Objekt, meer info"><span class="band-img"><img src="img/objekt.webp" alt="Objekt" width="1400" height="590" loading="lazy"></span><span class="band-meta"><span>dag</span><span>za 8 mei</span><span>uur</span><span>23:30 – 01:00</span><span>stage</span><span>Hal</span></span><span class="band-go">→</span></a>
+<a class="band reveal" style="--bg:var(--yellow)" href="brodinski.html" aria-label="Brodinski, meer info"><span class="band-img"><img src="img/brodinski.webp" alt="Brodinski" width="1400" height="285" loading="lazy"></span><span class="band-meta"><span>dag</span><span>vr 7 mei</span><span>uur</span><span>23:00 – 00:30</span><span>stage</span><span>Hal</span></span><span class="band-go">→</span></a>
+<a class="band reveal" style="--bg:var(--lime)" href="eris-drew.html" aria-label="Eris Drew, meer info"><span class="band-img"><img src="img/eris-drew.webp" alt="Eris Drew" width="1400" height="969" loading="lazy"></span><span class="band-meta"><span>dag</span><span>do 6 mei</span><span>uur</span><span>22:00 – 00:00</span><span>stage</span><span>Hal</span></span><span class="band-go">→</span></a>
+<div class="band reveal" style="--bg:var(--magenta)"><span class="band-img"><img src="img/djrum.webp" alt="DJ Rum" width="1400" height="527" loading="lazy"></span><span class="band-meta"><span>dag</span><span>do 6 mei</span><span>uur</span><span>00:00 – 01:30</span><span>stage</span><span>Hal</span></span><span class="band-go"></span></div>
+<div class="band reveal" style="--bg:var(--orange)"><span class="band-img"><img src="img/dvs1.webp" alt="DVS1" width="1400" height="583" loading="lazy"></span><span class="band-meta"><span>dag</span><span>vr 7 mei</span><span>uur</span><span>01:00 – 03:00</span><span>stage</span><span>Hal</span></span><span class="band-go"></span></div>
+    <div class="band more reveal" style="--bg:var(--white)"><span class="band-img"><img src="img/and-many-more.webp" alt="and many more" width="1400" height="1297" loading="lazy"></span><span class="band-meta"><span>status</span><span>namen volgen</span></span><span class="band-go"></span></div>
+  </div>
+</section>
+
+<div class="tapes" aria-hidden="true"><div class="tape rev"><div class="tape-in"><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span></div></div></div>
+
+<section class="sec" id="arts" data-bg="red" aria-labelledby="arts-h" style="padding-top:clamp(40px,6vw,80px)">
+  
+<div class="sec-bar" style="--fill:var(--yellow)"><div class="wrap">
+  <h2 id="arts-h" class="sec-title display">ARTS</h2>
+  <div class="sec-meta"><span class="label">02</span><span class="label">6 makers</span><span class="label">installaties · objecten · performance</span></div>
+</div></div>
+  <div class="wrap sec-intro">
+    <p class="reveal">Overdag is Asiat park een tentoonstelling. Installaties, objecten, performances en workshops van makers die niet in hokjes denken. Je mag aanraken, meeplakken en meemaken.</p>
+    <p></p>
+  </div>
+  <div class="tiles">
+    <a class="tile feature reveal" style="--bg:var(--yellow)" href="studio-vlaag.html"><span class="tile-n">01</span><span class="go">↗</span><span><span class="tile-name display">Studio Vlaag</span><span class="tile-note">Plakwerk (installatie)</span></span></a>
+<div class="tile reveal" style="--bg:var(--cyan)"><span class="tile-n">02</span><span><span class="tile-name display">Collectief Pluche</span><span class="tile-note">textiel / performance</span></span></div>
+<div class="tile reveal" style="--bg:var(--lime)"><span class="tile-n">03</span><span><span class="tile-name display">Atelier Nul</span><span class="tile-note">licht / geluid</span></span></div>
+<div class="tile reveal" style="--bg:var(--white)"><span class="tile-n">04</span><span><span class="tile-name display">Duo Halfzacht</span><span class="tile-note">beeldhouwwerk</span></span></div>
+<div class="tile reveal" style="--bg:var(--magenta)"><span class="tile-n">05</span><span><span class="tile-name display">Bureau Stekker</span><span class="tile-note">interactieve objecten</span></span></div>
+<div class="tile reveal" style="--bg:var(--yellow)"><span class="tile-n">06</span><span><span class="tile-name display">Mevrouw Klei</span><span class="tile-note">keramiek / workshop</span></span></div>
+  </div>
+</section>
+
+<section class="sec" id="practical" data-bg="green" aria-labelledby="practical-h" style="padding-top:clamp(40px,6vw,80px)">
+  
+<div class="sec-bar" style="--fill:var(--magenta)"><div class="wrap">
+  <h2 id="practical-h" class="sec-title display">PRACTICAL</h2>
+  <div class="sec-meta"><span class="label">03</span><span class="label">alles voor je komt</span><span class="label">zie ook FAQ</span></div>
+</div></div>
+  <div class="wrap" style="padding-top:clamp(24px,3vw,44px)">
+    <dl class="facts">
+      <div class="fact reveal"><dt class="label">Wanneer</dt><dd>do 6 – za 8 mei 2027</dd></div>
+<div class="fact reveal"><dt class="label">Waar</dt><dd>Asiat park, Vilvoorde</dd></div>
+<div class="fact reveal"><dt class="label">Uren</dt><dd>Arts overdag, muziek ’s avonds (voorlopig)</dd></div>
+<div class="fact reveal"><dt class="label">Tickets</dt><dd>Via de TICKET-knop</dd></div>
+<div class="fact reveal"><dt class="label">Bereikbaar</dt><dd>Trein, fiets, tram (route volgt)</dd></div>
+<div class="fact reveal"><dt class="label">Leeftijd</dt><dd>TODO: invullen</dd></div>
+    </dl>
+    <div class="tickets reveal" id="tickets">
+      <div>
+        <h3 class="display">Tickets</h3>
+        <p>Ticketverkoop start binnenkort. TODO: link en prijzen invullen in <code>src/data.mjs</code>.</p>
+      </div>
+      <a class="btn" href="faq.html">Eerst de FAQ →</a>
     </div>
   </div>
-  <h3 class="sr-only" id="music-h">Line-up</h3>
-  <div class="lineup">
-    <a class="lu reveal link-st" style="--x:2%;--y:2%;--w:40%;--r:-4deg;--mw:68%;--ml:0%" href="objekt.html" aria-label="Objekt, meer info"><img class="st inl"  style="" src="img/objekt.webp" alt="Objekt" width="1400" height="590" loading="lazy"><span class="lu-more">meer →</span></a>
-<a class="lu reveal link-st" style="--x:40%;--y:0%;--w:56%;--r:2.5deg;--mw:92%;--ml:6%" href="brodinski.html" aria-label="Brodinski, meer info"><img class="st inl"  style="" src="img/brodinski.webp" alt="Brodinski" width="1400" height="285" loading="lazy"><span class="lu-more">meer →</span></a>
-<a class="lu reveal link-st" style="--x:62%;--y:24%;--w:36%;--r:3deg;--mw:70%;--ml:26%" href="eris-drew.html" aria-label="Eris Drew, meer info"><img class="st inl"  style="" src="img/eris-drew.webp" alt="Eris Drew" width="1400" height="969" loading="lazy"><span class="lu-more">meer →</span></a>
-<div class="lu reveal" style="--x:3%;--y:30%;--w:32%;--r:5deg;--mw:56%;--ml:38%"><img class="st inl"  style="" src="img/djrum.webp" alt="DJ Rum" width="1400" height="527" loading="lazy"></div>
-<div class="lu reveal" style="--x:34%;--y:27%;--w:30%;--r:-3deg;--mw:58%;--ml:2%"><img class="st inl"  style="" src="img/dvs1.webp" alt="DVS1" width="1400" height="583" loading="lazy"></div>
-    <div class="lu lu-more reveal" style="--x:2%;--y:56%;--w:36%;--r:-5deg;--mw:62%;--ml:4%"><img class="st inl"  style="" src="img/and-many-more.webp" alt="and many more" width="1400" height="1297" loading="lazy"></div>
-  </div>
+  <nav class="links" aria-label="Meer info">
+    <a class="link-row" style="--bg:var(--cyan)" href="timetable.html"><span>Timetable</span><span>→</span></a>
+    <a class="link-row" style="--bg:var(--yellow)" href="faq.html"><span>FAQ</span><span>→</span></a>
+    <a class="link-row" style="--bg:var(--magenta)" href="about.html"><span>About</span><span>→</span></a>
+  </nav>
 </section>
-
-<section class="sec arts" id="arts" data-bg="red" aria-labelledby="arts-h">
-  <div class="sec-head">
-    <h2 class="h-sticker fx reveal" style="--fill:var(--yellow);--r:2deg"><span>ARTS</span></h2>
-    <div class="sticker-card reveal" style="--r:-1.5deg">
-      <p>Overdag is Asiat park een tentoonstelling. Installaties, objecten, performances en workshops van makers die niet in hokjes denken. Je mag aanraken, meeplakken en meemaken.</p>
-    </div>
-  </div>
-  <h3 class="sr-only" id="arts-h">Artiesten</h3>
-  <ul class="arlist">
-    <li><a class="ar reveal is-link" style="--r:-1.6666666666666667deg;--fill:var(--yellow)" href="studio-vlaag.html"><span class="ar-name">Studio Vlaag</span><span class="ar-note">Plakwerk (installatie)</span><span class="ar-go">→</span></a></li>
-<li><div class="ar reveal" style="--r:1.6666666666666667deg;--fill:var(--cyan)"><span class="ar-name">Collectief Pluche</span><span class="ar-note">textiel / performance</span></div></li>
-<li><div class="ar reveal" style="--r:5deg;--fill:var(--lime)"><span class="ar-name">Atelier Nul</span><span class="ar-note">licht / geluid</span></div></li>
-<li><div class="ar reveal" style="--r:-3.3333333333333335deg;--fill:var(--white)"><span class="ar-name">Duo Halfzacht</span><span class="ar-note">beeldhouwwerk</span></div></li>
-<li><div class="ar reveal" style="--r:0deg;--fill:var(--magenta)"><span class="ar-name">Bureau Stekker</span><span class="ar-note">interactieve objecten</span></div></li>
-<li><div class="ar reveal" style="--r:3.3333333333333335deg;--fill:var(--yellow)"><span class="ar-name">Mevrouw Klei</span><span class="ar-note">keramiek / workshop</span></div></li>
-  </ul>
-</section>
-
-<section class="sec practical" id="practical" data-bg="green" aria-labelledby="practical-h">
-  <div class="sec-head">
-    <h2 class="h-sticker fx reveal" style="--fill:var(--magenta);--r:-2deg"><span>PRACTICAL</span></h2>
-    <div class="sticker-card reveal" style="--r:1deg">
-      <p>Alles wat je moet weten voor je komt. De rest staat in de <a href="faq.html">FAQ</a>, de uren staan in de <a href="timetable.html">timetable</a>.</p>
-    </div>
-  </div>
-  <h3 class="sr-only" id="practical-h">Praktische info</h3>
-  <ul class="prgrid">
-    <li class="pr reveal" style="--r:5deg;--fill:var(--yellow)"><span class="pr-k">Wanneer</span><span class="pr-v">do 6 – za 8 mei 2027</span></li>
-<li class="pr reveal" style="--r:-3.3333333333333335deg;--fill:var(--cyan)"><span class="pr-k">Waar</span><span class="pr-v">Asiat park, Vilvoorde</span></li>
-<li class="pr reveal" style="--r:0deg;--fill:var(--white)"><span class="pr-k">Uren</span><span class="pr-v">Arts overdag, muziek ’s avonds (voorlopig)</span></li>
-<li class="pr reveal" style="--r:3.3333333333333335deg;--fill:var(--red)"><span class="pr-k">Tickets</span><span class="pr-v">Via de TICKET-knop</span></li>
-<li class="pr reveal" style="--r:-5deg;--fill:var(--magenta)"><span class="pr-k">Bereikbaar</span><span class="pr-v">Trein, fiets, tram (route volgt)</span></li>
-<li class="pr reveal" style="--r:-1.6666666666666667deg;--fill:var(--lime)"><span class="pr-k">Leeftijd</span><span class="pr-v">TODO: invullen</span></li>
-  </ul>
-  <div class="tickets sticker-card big reveal" id="tickets" style="--r:-1.2deg">
-    <h3 class="eyebrow">Tickets</h3>
-    <p class="theme-text">Ticketverkoop start binnenkort. TODO: link en prijzen invullen in <code>src/data.mjs</code>.</p>
-    <p class="row"><a class="btn" href="timetable.html">Timetable</a> <a class="btn alt" href="faq.html">FAQ</a> <a class="btn" href="about.html">About</a></p>
-  </div>
-</section>
-
 </main>
 
 <footer class="foot">
-  <img class="foot-logo" src="img/horst-trio.webp" alt="" width="465" height="531" loading="lazy">
-  <div class="foot-card sticker-card" style="--r:-1.5deg">
-    <p><strong>Horst Arts &amp; Music Festival</strong><br>donderdag 6 – zaterdag 8 mei 2027<br>Asiat park, Vilvoorde</p>
-    <p class="foot-links"><a href="timetable.html">Timetable</a> · <a href="faq.html">FAQ</a> · <a href="about.html">About</a> · <a href="index.html#practical">Practical</a></p>
-    <p class="small">Schoolopdracht. Alle namen, uren en teksten met TODO zijn voorlopig.</p>
+  <div class="wrap">
+    <img class="foot-logo" src="img/horst-trio.webp" alt="" width="465" height="531" loading="lazy">
+    <div>
+      <p class="foot-big display">06–08.05.2027<br>Asiat park, Vilvoorde</p>
+      <p class="foot-links"><a href="index.html#music">Music</a><a href="index.html#arts">Arts</a><a href="timetable.html">Timetable</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="index.html#practical">Practical</a></p>
+    </div>
+    <p class="foot-small">Horst Arts &amp; Music Festival. Schoolopdracht: alle namen, uren en teksten met TODO zijn voorlopig.</p>
   </div>
 </footer>
 </body>
