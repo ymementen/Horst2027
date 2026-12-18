@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timetable | Horst 2027</title>
+<meta name="description" content="Voorlopige timetable van Horst 2027.">
+<meta name="theme-color" content="#73f5b6">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fonts/archivo-latin-wdth-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+<script src="main.js" defer></script>
+</head>
+<body data-bg="purple">
+<div class="bgs" aria-hidden="true"><div class="bg g-green"></div><div class="bg g-purple"></div><div class="bg g-red"></div></div>
+
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Horst Festival, home"><img src="img/horst-yellow.webp" alt="Horst Festival" width="711" height="210"></a>
+  <nav id="nav" class="nav" aria-label="Hoofdmenu">
+    <ul>
+      <li><a class="nav-sticker c-lime" style="--r:1.6666666666666667deg" href="index.html">home</a></li>
+      <li><a class="nav-sticker c-orange" style="--r:5deg" href="index.html#arts">arts</a></li>
+      <li><a class="nav-sticker c-yellow" style="--r:-3.3333333333333335deg" href="index.html#music">music</a></li>
+      <li><a class="nav-sticker c-cyan" style="--r:0deg" href="index.html#practical">practical</a></li>
+      <li><a class="nav-sticker c-white" style="--r:3.3333333333333335deg" href="about.html">about</a></li>
+    </ul>
+  </nav>
+  <button class="burger" aria-expanded="false" aria-controls="nav"><span class="burger-open">MENU</span><span class="burger-close">SLUIT</span></button>
+  <a class="ticket" href="index.html#tickets"><svg class="star " viewBox="-52 -52 104 104" aria-hidden="true"><polygon points="0.0,-49.0 8.9,-39.0 21.3,-44.1 24.9,-31.3 38.3,-30.6 36.0,-17.4 47.8,-10.9 40.0,-0.0 47.8,10.9 36.0,17.4 38.3,30.6 24.9,31.3 21.3,44.1 8.9,39.0 0.0,49.0 -8.9,39.0 -21.3,44.1 -24.9,31.3 -38.3,30.6 -36.0,17.4 -47.8,10.9 -40.0,0.0 -47.8,-10.9 -36.0,-17.4 -38.3,-30.6 -24.9,-31.3 -21.3,-44.1 -8.9,-39.0"/></svg><span>TICKET</span></a>
+</header>
+<main id="main">
+
+<section class="detail">
+  <p class="crumb reveal"><a class="btn small" href="index.html">← home</a></p>
+  <h1 class="h-sticker fx reveal" style="--fill:var(--lime);--r:-2deg"><span>TIMETABLE</span></h1>
+  <p class="sticker-card reveal" style="--r:1deg;display:inline-block">Voorlopig. Uren kunnen nog verschuiven. TODO: echte uren invullen.</p>
+  <div class="tabs" role="tablist" aria-label="Dag">
+    <button class="tab c-orange" role="tab" id="tab-do" aria-controls="day-do" aria-selected="true" data-day="do" data-bg="green" style="--r:-2deg">DO</button><button class="tab c-yellow" role="tab" id="tab-vr" aria-controls="day-vr" aria-selected="false" data-day="vr" data-bg="purple" style="--r:2deg">VR</button><button class="tab c-cyan" role="tab" id="tab-za" aria-controls="day-za" aria-selected="false" data-day="za" data-bg="red" style="--r:6deg">ZA</button>
+  </div>
+  
+  <section class="day" id="day-do" role="tabpanel" aria-labelledby="tab-do" data-bg="green" >
+    <h2 class="day-h fx" style="--fill:var(--yellow)">Donderdag 6 mei</h2>
+    <ul class="slots"><li><div class="slot t-arts reveal" style="--r:-0.6666666666666666deg"><span class="sl-t">14:00</span><span class="sl-w">Arts open</span><span class="sl-p">Asiat park</span></div></li><li><div class="slot t-info reveal" style="--r:0.6666666666666666deg"><span class="sl-t">18:00</span><span class="sl-w">Doors</span><span class="sl-p">Poort</span></div></li><li><div class="slot t-music reveal" style="--r:2deg"><span class="sl-t">20:00</span><span class="sl-w">TBA</span><span class="sl-p">Weide</span></div></li><li><a class="slot t-music reveal is-link" style="--r:-1.3333333333333333deg" href="eris-drew.html"><span class="sl-t">22:00</span><span class="sl-w">Eris Drew</span><span class="sl-p">Hal</span><span class="sl-go">→</span></a></li><li><div class="slot t-music reveal" style="--r:0deg"><span class="sl-t">00:00</span><span class="sl-w">DJ Rum</span><span class="sl-p">Hal</span></div></li></ul>
+  </section>
+  <section class="day" id="day-vr" role="tabpanel" aria-labelledby="tab-vr" data-bg="purple" hidden>
+    <h2 class="day-h fx" style="--fill:var(--cyan)">Vrijdag 7 mei</h2>
+    <ul class="slots"><li><div class="slot t-arts reveal" style="--r:-0.6666666666666666deg"><span class="sl-t">14:00</span><span class="sl-w">Arts open</span><span class="sl-p">Asiat park</span></div></li><li><a class="slot t-arts reveal is-link" style="--r:0.6666666666666666deg" href="studio-vlaag.html"><span class="sl-t">16:00</span><span class="sl-w">Studio Vlaag: plakken met je buren</span><span class="sl-p">Hoofdweide</span><span class="sl-go">→</span></a></li><li><div class="slot t-music reveal" style="--r:2deg"><span class="sl-t">20:00</span><span class="sl-w">TBA</span><span class="sl-p">Weide</span></div></li><li><a class="slot t-music reveal is-link" style="--r:-1.3333333333333333deg" href="brodinski.html"><span class="sl-t">23:00</span><span class="sl-w">Brodinski</span><span class="sl-p">Hal</span><span class="sl-go">→</span></a></li><li><div class="slot t-music reveal" style="--r:0deg"><span class="sl-t">01:00</span><span class="sl-w">DVS1</span><span class="sl-p">Hal</span></div></li></ul>
+  </section>
+  <section class="day" id="day-za" role="tabpanel" aria-labelledby="tab-za" data-bg="red" hidden>
+    <h2 class="day-h fx" style="--fill:var(--white)">Zaterdag 8 mei</h2>
+    <ul class="slots"><li><div class="slot t-arts reveal" style="--r:-0.6666666666666666deg"><span class="sl-t">12:00</span><span class="sl-w">Arts open</span><span class="sl-p">Asiat park</span></div></li><li><a class="slot t-arts reveal is-link" style="--r:0.6666666666666666deg" href="studio-vlaag.html"><span class="sl-t">18:00</span><span class="sl-w">Slotmoment Plakwerk</span><span class="sl-p">Hoofdweide</span><span class="sl-go">→</span></a></li><li><div class="slot t-music reveal" style="--r:2deg"><span class="sl-t">20:00</span><span class="sl-w">And many more</span><span class="sl-p">Weide</span></div></li><li><a class="slot t-music reveal is-link" style="--r:-1.3333333333333333deg" href="objekt.html"><span class="sl-t">23:30</span><span class="sl-w">Objekt</span><span class="sl-p">Hal</span><span class="sl-go">→</span></a></li><li><div class="slot t-info reveal" style="--r:0deg"><span class="sl-t">01:00</span><span class="sl-w">Afterglow</span><span class="sl-p">Poort</span></div></li></ul>
+  </section>
+</section>
+</main>
+
+<footer class="foot">
+  <img class="foot-logo" src="img/horst-trio.webp" alt="" width="465" height="531" loading="lazy">
+  <div class="foot-card sticker-card" style="--r:-1.5deg">
+    <p><strong>Horst Arts &amp; Music Festival</strong><br>donderdag 6 – zaterdag 8 mei 2027<br>Asiat park, Vilvoorde</p>
+    <p class="foot-links"><a href="timetable.html">Timetable</a> · <a href="faq.html">FAQ</a> · <a href="about.html">About</a> · <a href="index.html#practical">Practical</a></p>
+    <p class="small">Schoolopdracht. Alle namen, uren en teksten met TODO zijn voorlopig.</p>
+  </div>
+</footer>
+</body>
+</html>
