@@ -256,19 +256,22 @@
       const fixed = { 3: 'orange', 4: 'magenta' };   /* kleur van het vaste buurstickertje */
       const statics = ['orange', 'teal', 'magenta'];  /* everything, is almost, something */
       const col = (s) => s.items[s.i].dataset.c;
-      const ok = (k, c) => {
+      const ok = (k, c, strict) => {
         if (!c) return true;
-        if (fixed[k] === c) return false;
         if (slots[k - 1] && col(slots[k - 1]) === c) return false;
         if (slots[k + 1] && col(slots[k + 1]) === c) return false;
+        if (!strict) return true;
+        if (fixed[k] === c) return false;
         const n = slots.filter((s, x) => x !== k && col(s) === c).length + statics.filter((x) => x === c).length;
         return n < 2;
       };
       const next = (k) => {
         const s = slots[k];
-        for (let d = 1; d < s.items.length; d++) {
-          const n = (s.i + d) % s.items.length;
-          if (ok(k, s.items[n].dataset.c)) { show(s.items, s.i, n); s.i = n; return; }
+        for (const strict of [true, false, null]) {
+          for (let d = 1; d < s.items.length; d++) {
+            const n = (s.i + d) % s.items.length;
+            if (strict === null || ok(k, s.items[n].dataset.c, strict)) { show(s.items, s.i, n); s.i = n; return; }
+          }
         }
       };
       slots.forEach((s, k) => s.box.addEventListener('click', (e) => { e.preventDefault(); next(k); }));
