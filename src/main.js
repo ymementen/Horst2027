@@ -274,7 +274,7 @@
       slots.forEach((s, k) => s.box.addEventListener('click', (e) => { e.preventDefault(); next(k); }));
       if (!reduce) {
         const order = [0, 3, 1, 4, 2, 5]; let t = 0;
-        setInterval(() => { if (!document.hidden) next(order[t++ % order.length]); }, 1000);
+        setInterval(() => { if (!document.hidden) next(order[t++ % order.length]); }, 450);
       }
     }
     $$('[data-cyc]:not([data-sync])').forEach((box, bi) => {
@@ -284,7 +284,7 @@
       const go = () => { const n = (i + 1) % items.length; show(items, i, n); i = n; };
       box.addEventListener('click', (e) => { e.preventDefault(); go(); });
       if (reduce) return;
-      setTimeout(() => setInterval(() => { if (!document.hidden) go(); }, 2600 + (bi % 4) * 400), 600 + bi * 300);
+      setTimeout(() => setInterval(() => { if (!document.hidden) go(); }, 1600 + (bi % 4) * 300), 600 + bi * 250);
     });
   })();
 })();
