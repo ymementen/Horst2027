@@ -204,7 +204,7 @@
   /* Sticker-plakmuur */
   const pw = $('#plakwall');
   if (pw) {
-    const COLS = { magenta: '#ff00ff', lime: '#ccec19', cyan: '#00f5e0', orange: '#ff4500', yellow: '#fff200', white: '#fff', red: '#ff0031' };
+    const COLS = { magenta: '#FF00FF', lime: '#00FF00', cyan: '#00C7AE', orange: '#FD4600', yellow: '#FFDB00', white: '#fff', red: '#FF0030' };
     const hint = $('.plakhint', pw);
     let z = 1;
     const place = (el, x, y) => { el.style.left = x + 'px'; el.style.top = y + 'px'; };
