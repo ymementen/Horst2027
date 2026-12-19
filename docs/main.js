@@ -276,7 +276,7 @@
       };
       slots.forEach((s, k) => s.box.addEventListener('click', (e) => { e.preventDefault(); next(k); }));
       if (!reduce) {
-        const order = [0, 3, 1, 4, 2, 5]; let t = 0;
+        const order = [0, 1, 2, 3, 4, 5]; let t = 0;
         setInterval(() => { if (!document.hidden) next(order[t++ % order.length]); }, 450);
       }
     }
