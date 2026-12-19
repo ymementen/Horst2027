@@ -154,7 +154,7 @@
       wallEl.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
     });
     wallEl.addEventListener('pointerleave', () => { wallEl.style.setProperty('--px', 0); wallEl.style.setProperty('--py', 0); });
-    $$('.cell img', wallEl).forEach((img, i) => img.style.setProperty('--k', (6 + (i % 4) * 5) + 'px'));
+    $$('img', wallEl).forEach((img, i) => img.style.setProperty('--k', (6 + (i % 4) * 5) + 'px'));
     wallEl.style.cssText += ';';
   }
 
@@ -231,7 +231,7 @@
       pw.appendChild(el); hint && (hint.style.display = 'none');
     };
     /* startmuur: een paar stickers staan er al */
-    const seed = [['everything', .3, .2], ['horst-blue', .72, .24], ['something', .62, .62], ['is-almost', .22, .66], ['objekt', .86, .78], ['and-many-more', .08, .3]];
+    const seed = [['everything', .3, .2], ['horst-green', .74, .24], ['something', .62, .62], ['is-almost', .22, .66], ['music-lime', .88, .8], ['and-many-more', .08, .3], ['six-dots', .46, .42]];
     const seedRun = () => { const r = pw.getBoundingClientRect(); seed.forEach(([n, fx, fy]) => add({ img: n }, r.width * fx, r.height * fy)); [['MORE', 'magenta', .5, .45], ['06–08', 'yellow', .44, .85], ['★★★', 'cyan', .9, .5]].forEach(([t, c, fx, fy]) => add({ text: t, c }, r.width * fx, r.height * fy)); };
     seedRun();
     $$('.pal').forEach((b) => b.addEventListener('click', () => add(b.dataset.img ? { img: b.dataset.img } : { text: b.dataset.text, c: b.dataset.c })));
