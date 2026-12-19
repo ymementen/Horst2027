@@ -105,16 +105,18 @@ const MUSICS = ['music3', 'music4', 'music2', 'music1'];
 const ARTS = ['art1', 'art3', 'art2'];
 const HART = ['art1', 'art3', 'art2'];
 const HMUSIC = ['music3', 'music4', 'music2', 'music1'];
-const SCENES = [
-  ['logo8', 'logo5', 'art1', 'music3', 'logo10', 'may2'],
-  ['logo2', 'logo3', 'art3', 'music1', 'logo9', 'may4'],
-  ['logo7', 'logo4', 'art2', 'music3', 'logo9', 'may3'],
-  ['logo1', 'logo6', 'art1', 'music1', 'logo10', 'may4'],
-  ['logo3', 'logo4', 'art2', 'music3', 'logo9', 'may2'],
+const SCOL = { logo1: 'yellow', logo2: 'green', logo3: 'red', logo4: 'yellow', logo5: 'teal', logo6: 'green', logo7: 'teal', logo8: 'red', logo9: 'orange', logo10: 'green', art1: 'yellow', art2: 'green', art3: 'yellow', music1: 'teal', music2: 'orange', music3: 'black', music4: 'yellow', may2: 'teal', may3: 'green', may4: 'red' };
+const SLOT = [
+  ['logo8', 'logo2', 'logo7', 'logo1', 'logo3', 'logo4', 'logo5', 'logo6'],
+  ['logo5', 'logo4', 'logo8', 'logo6', 'logo1', 'logo3', 'logo2', 'logo7'],
+  ['art1', 'art2', 'art3'],
+  ['music3', 'music1', 'music4', 'music2'],
+  ['logo10', 'logo9'],
+  ['may4', 'may2', 'may3'],
 ];
-const slot = (n) => SCENES.map((s) => s[n]);
+const slot = (n) => SLOT[n];
 const cyc = (items, label, ar = '3/1', cls = '', eager = false) => `<div class="cyc ${cls}" data-cyc${cls.includes('sync') ? ' data-sync' : ''} role="img" aria-label="${esc(label)}" style="--ar:${ar}">${items.map((it, i) => (typeof it === 'string'
-  ? `<img class="cy${i ? '' : ' on'}" src="img/${it}.webp" alt="" width="${SIZES[it][0]}" height="${SIZES[it][1]}"${eager || !i ? '' : ' loading="lazy"'}>`
+  ? `<img class="cy${i ? '' : ' on'}" data-c="${SCOL[it] || ''}" src="img/${it}.webp" alt="" width="${SIZES[it][0]}" height="${SIZES[it][1]}"${eager || !i ? '' : ' loading="lazy"'}>`
   : `<span class="cy vt ${it.vt}${i ? '' : ' on'}" aria-hidden="true">${esc(it.t)}</span>`)).join('')}</div>`;
 
 const bands = djs.map((d) => {
@@ -183,6 +185,9 @@ page({
       <div class="s s-six slap" style="animation-delay:.52s">${cyc(slot(4), '6 tot 8', '1.5/1', 'sync', true)}</div>
       <div class="s s-may slap" style="animation-delay:.58s">${cyc(slot(5), 'mei 2027', '1.6/1', 'sync', true)}</div>
     </div>
+    <div class="s s-amp slap" style="animation-delay:.3s" aria-hidden="true">&amp;</div>
+    <div class="s s-vil slap" style="animation-delay:.6s" aria-hidden="true"><b>VILVOORDE</b><i>★★★★★</i></div>
+    <div class="s s-asiat slap" style="animation-delay:.66s" aria-hidden="true">Asiat park</div>
     <div class="s-info">
       <div class="s-left slap" style="animation-delay:.62s">
         <p class="s-sub display">2027 · do vr za</p>

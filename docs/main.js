@@ -250,13 +250,32 @@
   /* ── stickers met vaste plek: de opmaak wisselt, rustig en afgestemd ── */
   (() => {
     const show = (items, from, to) => { items[from].classList.remove('on'); items[to].classList.add('on'); };
-    /* hero: alle stickers wisselen tegelijk, zodat de kleurverdeling altijd klopt */
-    const sync = $$('[data-sync]').map((box) => [...box.children]);
-    if (sync.length) {
-      let s = 0;
-      const step = () => { const n = (s + 1) % sync[0].length; sync.forEach((it) => show(it, s, n)); s = n; };
-      $$('[data-sync]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); step(); }));
-      if (!reduce) setInterval(() => { if (!document.hidden) step(); }, 2800);
+    /* hero: elke sticker wisselt op zijn eigen moment, maar de kleurverdeling blijft altijd goed */
+    const slots = $$('[data-sync]').map((box) => ({ box, items: [...box.children], i: 0 }));
+    if (slots.length) {
+      const fixed = { 3: 'orange', 4: 'magenta' };   /* kleur van het vaste buurstickertje */
+      const statics = ['orange', 'teal', 'magenta'];  /* everything, is almost, something */
+      const col = (s) => s.items[s.i].dataset.c;
+      const ok = (k, c) => {
+        if (!c) return true;
+        if (fixed[k] === c) return false;
+        if (slots[k - 1] && col(slots[k - 1]) === c) return false;
+        if (slots[k + 1] && col(slots[k + 1]) === c) return false;
+        const n = slots.filter((s, x) => x !== k && col(s) === c).length + statics.filter((x) => x === c).length;
+        return n < 2;
+      };
+      const next = (k) => {
+        const s = slots[k];
+        for (let d = 1; d < s.items.length; d++) {
+          const n = (s.i + d) % s.items.length;
+          if (ok(k, s.items[n].dataset.c)) { show(s.items, s.i, n); s.i = n; return; }
+        }
+      };
+      slots.forEach((s, k) => s.box.addEventListener('click', (e) => { e.preventDefault(); next(k); }));
+      if (!reduce) {
+        const order = [0, 3, 1, 4, 2, 5]; let t = 0;
+        setInterval(() => { if (!document.hidden) next(order[t++ % order.length]); }, 1000);
+      }
     }
     $$('[data-cyc]:not([data-sync])').forEach((box, bi) => {
       const items = [...box.children];
