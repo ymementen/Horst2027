@@ -121,7 +121,7 @@ const tiles = (() => {
 })();
 
 const facts = practical.map((p) => `<div class="fact reveal"><dt class="label">${esc(p.k)}</dt><dd>${esc(p.v)}</dd></div>`).join('\n');
-const tapeText = 'HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ ';
+const tapeText = 'HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ EVERYTHING IS ALMOST SOMETHING ★ AND MANY MORE ★ ';
 const tape = (cls) => `<div class="tape ${cls}"><div class="tape-in"><span>${tapeText}</span><span>${tapeText}</span><span>${tapeText}</span><span>${tapeText}</span></div></div>`;
 const withId = (html, id) => html.replace('<h2 class="sec-title display">', `<h2 id="${id}" class="sec-title display">`);
 
@@ -162,16 +162,16 @@ page({
   file: 'index.html', title: 'Horst Arts & Music 2027 | 06–08.05.2027 Vilvoorde', bg: 'green', current: '',
   body: `
 <section class="hero" data-bg="green" aria-label="Horst 2027">
-  <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Something is almost everything.</h1>
+  <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Everything is almost something.</h1>
   <div class="wall" id="wall-hero">
     <div class="cell c-logo slap">${im('horst-blue', 'Horst Festival', 'eager')}</div>
-    <div class="cell c-some slap" style="animation-delay:.08s">${im('something', 'Something', 'eager')}</div>
+    <div class="cell c-some slap" style="animation-delay:.08s">${im('everything', 'Everything', 'eager')}</div>
     <div class="cell c-date slap" style="animation-delay:.16s">
       <span class="date-big display">6–8</span>
       <span class="date-sub"><b>MAY</b><span>2027</span><span>do · vr · za</span></span>
     </div>
     <div class="cell c-almost slap" style="animation-delay:.24s">${im('is-almost', 'is almost', 'eager')}</div>
-    <div class="cell c-every slap" style="animation-delay:.32s">${im('everything', 'Everything', 'eager')}</div>
+    <div class="cell c-every slap" style="animation-delay:.32s">${im('something', 'Something', 'eager')}</div>
     <div class="cell c-more slap" style="animation-delay:.4s">${im('and-many-more', 'and many more', 'eager')}</div>
     <div class="cell c-count slap" style="animation-delay:.48s" aria-label="Aftellen naar Horst 2027">
       <span class="label">nog</span>
@@ -193,8 +193,8 @@ page({
 
 <section class="theme" data-bg="green" aria-labelledby="theme-h">
   <div class="wrap theme-grid">
-    <h2 id="theme-h" class="theme-title display reveal">Something is <i>almost</i> <span class="swap" data-words='${esc(JSON.stringify(swapWords))}'>everything</span></h2>
-    <p class="theme-text reveal">${esc(site.theme.replace('Something is almost everything. ', ''))}</p>
+    <h2 id="theme-h" class="theme-title display reveal">Everything is <i>almost</i> <span class="swap" data-words='${esc(JSON.stringify(swapWords))}'>something</span></h2>
+    <p class="theme-text reveal">${esc(site.theme.replace('Everything is almost something. ', ''))}</p>
   </div>
 </section>
 

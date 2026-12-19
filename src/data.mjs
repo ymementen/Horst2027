@@ -11,7 +11,7 @@ export const site = {
   // Zet hier de echte ticketlink. Leeg = knop scrolt naar het ticketblok op de landingspagina.
   ticketUrl: '',
   theme:
-    'Something is almost everything. Een geluid, een object, een sticker op je jas: op Horst kan bijna alles een ding worden. ' +
+    'Everything is almost something. Een geluid, een object, een sticker op je jas: op Horst kan bijna alles een ding worden. ' +
     'Drie dagen lang plakt Asiat park vol met muziek en kunst die in geen enkel hokje past.',
 };
 
@@ -141,7 +141,7 @@ export const stats = [
   { n: 3, l: 'dagen', c: 'yellow' }, { n: 4, l: 'stages', c: 'cyan' }, { n: 40, l: 'acts', c: 'magenta', plus: true },
   { n: 12, l: 'makers', c: 'lime' }, { n: 1, l: 'park', c: 'orange' },
 ];
-export const swapWords = ['everything', 'a party', 'an object', 'a sticker', 'art', 'a sound', 'you', 'everything'];
+export const swapWords = ['something', 'a party', 'an object', 'a sticker', 'art', 'a sound', 'you', 'something'];
 // Volledige line-up-wand. Alle niet-echte namen zijn grappige plaatshouders.
 export const lineupWall = [
   { day: 'DO 6 MEI', bg: 'yellow', rows: [['ERIS DREW', 'DJ RUM'], ['NOOR KALEIDO'], ['TANTE TURBO', 'ZWART GAT'], ['KLEIN VERZET'], ['HALLO HALLO', 'MOTORIK MARIE'], ['BETON & BLOEM']] },
