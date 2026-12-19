@@ -459,3 +459,14 @@ a.slot:hover { background: #fff; color: #000; } a.slot:hover .sl-t { background:
 .swap { display: block; width: fit-content; max-width: 100%; white-space: nowrap; line-height: 1.02; margin-top: .04em; }
 .swap.out { animation-duration: .12s; }
 @keyframes swapin { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+@media (max-width: 899px) {
+  .top { background: transparent; pointer-events: none; justify-content: flex-end; }
+  .top .logo { display: none; }
+  .top .ticket, .top .burger { pointer-events: auto; }
+  .top .ticket { margin-left: 0; filter: drop-shadow(3px 3px 0 #000); }
+  .top .burger { background: #000; }
+  body.menu-open .top { background: #000; }
+  body.menu-open .top .logo { display: block; margin-right: auto; }
+}
+@media (max-width: 899px) { .hero { margin-top: calc(var(--bar) * -1); padding-top: var(--bar); } }
