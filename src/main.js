@@ -246,4 +246,22 @@
     const v = $('#em').value.trim(), msg = $('#nl-msg');
     msg.textContent = /^\S+@\S+\.\S+$/.test(v) ? 'Vastgeplakt! (TODO: koppel een mailinglijst)' : 'Dat lijkt geen e-mailadres.';
   });
+
+  /* ── stickers met vaste plek: de opmaak wisselt constant ── */
+  (() => {
+    $$('[data-cyc]').forEach((box, bi) => {
+      const items = [...box.children];
+      if (items.length < 2) return;
+      let i = 0, t;
+      const go = (d = 1) => {
+        items[i].classList.remove('on', 'pop');
+        i = (i + d + items.length) % items.length;
+        const n = items[i]; n.classList.add('on'); void n.offsetWidth; n.classList.add('pop');
+      };
+      box.addEventListener('click', (e) => { e.preventDefault(); go(); });
+      if (reduce) return;
+      const run = () => { t = setInterval(() => { if (!document.hidden) go(); }, 1150 + (bi % 6) * 230); };
+      setTimeout(run, 300 + bi * 170);
+    });
+  })();
 })();

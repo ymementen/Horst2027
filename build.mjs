@@ -25,7 +25,7 @@ const header = (current) => {
   return `
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Horst Festival, home"><img src="img/horst-yellow.webp" alt="Horst Festival" width="150" height="44"></a>
+  <a class="logo" href="index.html" aria-label="Horst Festival, home">${cyc(['horst-yellow', 'horst-blue', 'horst-green', 'horst-oval'], 'Horst Festival', '3.4/1', 'hdr', true)}</a>
   <nav id="nav" class="nav" aria-label="Hoofdmenu">
     <ul>
       ${link('index.html#arts', 'arts', 'arts', 'yellow')}
@@ -83,7 +83,7 @@ const SIZES = {
   everything: [1428, 447], brodinski: [1400, 285], djrum: [1400, 527], dvs1: [1400, 583], 'eris-drew': [1400, 969],
   'horst-yellow': [711, 210], 'horst-blue': [711, 211],
   'may-pile': [561, 619], 'may-red': [447, 113], 'horst-oval': [572, 167], 'horst-green': [555, 201], 'six-burst': [385, 393], 'six-yellow': [385, 184],
-  'six-dots': [381, 211], 'music-lime': [540, 195], 'music-pile': [566, 351], 'music-blue': [538, 154], 'art-pile': [575, 501], 'art-big': [539, 208],
+  'six-dots': [381, 211], 'may-purple': [463, 210], 'may-script': [560, 264], 'music-orange': [517, 186], 'music-lime': [540, 195], 'music-pile': [566, 351], 'music-blue': [538, 154], 'art-pile': [575, 501], 'art-big': [539, 208],
 };
 const im = (name, alt, loading = 'lazy') => `<img src="img/${name}.webp" alt="${esc(alt)}" width="${SIZES[name][0]}" height="${SIZES[name][1]}" loading="${loading}">`;
 
@@ -98,8 +98,19 @@ const pageBar = (title, fill, tag = 'h1') => `
 
 // ───────── landing ─────────
 const bandBg = { objekt: 'cyan', brodinski: 'yellow', 'eris-drew': 'lime', djrum: 'magenta', dvs1: 'orange' };
+
+// Stickers met een vaste plek: de plek blijft, de opmaak wisselt constant.
+const LOGOS = ['horst-blue', 'horst-green', 'horst-oval', 'horst-yellow'];
+const SIXES = ['six-dots', 'six-burst', 'six-yellow'];
+const MAYS = ['may-red', 'may-purple', 'may-script'];
+const MUSICS = ['music-lime', 'music-orange', 'music-blue', 'music-pile'];
+const ARTS = ['art-big', 'art-pile', { vt: 'va', t: 'ARTS' }, { vt: 'vb', t: 'ART' }];
+const cyc = (items, label, ar = '3/1', cls = '', eager = false) => `<div class="cyc ${cls}" data-cyc role="img" aria-label="${esc(label)}" style="--ar:${ar}">${items.map((it, i) => (typeof it === 'string'
+  ? `<img class="cy${i ? '' : ' on'}" src="img/${it}.webp" alt="" width="${SIZES[it][0]}" height="${SIZES[it][1]}"${eager || !i ? '' : ' loading="lazy"'}>`
+  : `<span class="cy vt ${it.vt}${i ? '' : ' on'}" aria-hidden="true">${esc(it.t)}</span>`)).join('')}</div>`;
+
 const bands = djs.map((d) => {
-  const meta = `<span class="band-meta"><span>dag</span><span>${esc(d.day)}</span><span>uur</span><span>${esc(d.time)}</span><span>stage</span><span>${esc(d.stage)}</span></span>`;
+  const meta = `<span class="band-meta two"><span>${esc(d.day)} · ${esc(d.time)}</span><span>${esc(d.stage)}</span></span>`;
   const inner = `<span class="band-img">${im(d.sticker, d.name)}</span>${meta}<span class="band-go">${d.page ? '→' : ''}</span>`;
   return d.page
     ? `<a class="band reveal" href="${d.slug}.html" aria-label="${esc(d.name)}, meer info">${inner}</a>`
@@ -113,18 +124,13 @@ const artBands = artists.map((a, i) => {
     : `<div class="band txt reveal">${inner}</div>`;
 }).join('\n');
 
-const facts = practical.map((p) => `<div class="fact reveal"><dt class="label">${esc(p.k)}</dt><dd>${esc(p.v)}</dd></div>`).join('\n');
+const facts = practical.map((p) => `<div class="fact"><dt class="label">${esc(p.k)}</dt><dd>${esc(p.v)}</dd></div>`).join('\n');
 const tapeText = 'HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ EVERYTHING IS ALMOST SOMETHING ★ AND MANY MORE ★ ';
 const tape = (cls) => `<div class="tape ${cls}"><div class="tape-in"><span>${tapeText}</span><span>${tapeText}</span><span>${tapeText}</span><span>${tapeText}</span></div></div>`;
-const withId = (html, id) => html.replace('<h2 class="sec-title display">', `<h2 id="${id}" class="sec-title display">`);
 
-const lw = lineupWall.map((d) => `
-  <div class="lw-day">
-    <div class="lw-head"><span class="display">${esc(d.day)}</span><span class="label">full line-up</span></div>
-    ${d.rows.map((r, i) => `<div class="lw-row r${i % 2}"><span class="fit">${esc(r.join(' ★ '))}</span></div>`).join('')}
-  </div>`).join('');
+const flow = lineupWall.map((d) => `<b class="dchip display">${esc(d.day.split(' ')[0])}</b> ${esc(d.rows.flat().join(' ★ '))} ★ `).join('');
 
-const palImgs = ['everything', 'is-almost', 'something', 'and-many-more', 'horst-blue', 'horst-green', 'horst-oval', 'may-red', 'six-dots', 'six-burst', 'music-lime', 'music-blue', 'art-big', 'objekt', 'brodinski', 'djrum', 'dvs1', 'eris-drew'];
+const palImgs = ['everything', 'is-almost', 'something', 'and-many-more', 'horst-blue', 'horst-green', 'horst-oval', 'may-red', 'may-purple', 'may-script', 'six-dots', 'six-burst', 'music-lime', 'music-orange', 'music-blue', 'art-big', 'objekt', 'brodinski', 'djrum', 'dvs1', 'eris-drew'];
 const palTxt = ['MORE', 'OK', '?!', '★★★', '06–08', 'PLAK', 'HORST', 'YES'];
 const palette = palImgs.map((n) => `<button class="pal" data-img="${n}" aria-label="Plak sticker ${n}"><img src="img/${n}.webp" alt="" width="${SIZES[n][0]}" height="${SIZES[n][1]}" loading="lazy"></button>`).join('') +
   palTxt.map((t, i) => `<button class="pal txt" data-text="${t}" data-c="${COL[i % COL.length]}" aria-label="Plak tekst ${t}">${t}</button>`).join('');
@@ -143,7 +149,7 @@ const map = `
 </svg>`;
 
 const tierHtml = tiers.map((t) => `
-  <div class="tier reveal${t.hot ? ' hot' : ''}">
+  <div class="tier${t.hot ? ' hot' : ''}">
     <h4 class="display">${esc(t.name)}</h4>
     <p class="price display">${esc(t.price)}</p>
     <ul>${t.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -157,117 +163,103 @@ page({
   body: `
 <section class="hero" data-bg="green" aria-label="Horst 2027">
   <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Everything is almost something.</h1>
-  <div class="hero-grid" id="wall-hero">
-    <div class="h-logo slap">${im('horst-blue', 'Horst Festival', 'eager')}</div>
-    <div class="h-date">
-      <div class="d-six slap" style="animation-delay:.1s">${im('six-dots', '6 tot 8', 'eager')}</div>
-      <div class="d-may slap" style="animation-delay:.18s">${im('may-red', 'mei', 'eager')}</div>
-      <p class="d-sub display slap" style="animation-delay:.26s">2027 <span>do · vr · za</span></p>
+  <div class="collage" id="wall-hero">
+    <div class="p p-logo slap">${cyc(LOGOS, 'Horst Festival', '3.3/1', '', true)}</div>
+    <div class="p p-six slap" style="animation-delay:.1s">${cyc(SIXES, '6 tot 8', '1.5/1', '', true)}</div>
+    <div class="p p-may slap" style="animation-delay:.18s">${cyc(MAYS, 'mei', '2.2/1', '', true)}</div>
+    <p class="p p-sub display slap" style="animation-delay:.26s">2027 <span>do · vr · za</span></p>
+    <div class="p p-every slap" style="animation-delay:.2s">${im('everything', 'Everything', 'eager')}</div>
+    <div class="p p-almost slap" style="animation-delay:.3s">${im('is-almost', 'is almost', 'eager')}</div>
+    <div class="p p-some slap" style="animation-delay:.4s">${im('something', 'Something', 'eager')}</div>
+    <div class="p p-more slap" style="animation-delay:.5s">${im('and-many-more', 'and many more', 'eager')}</div>
+    <div class="p p-count slap" style="animation-delay:.56s" aria-label="Aftellen naar Horst 2027">
+      <span class="label">nog</span>
+      <span class="count-big display" id="cd-d">000</span>
+      <span class="count-sub"><b>DAGEN</b><span id="cd-t">00:00:00</span></span>
     </div>
-    <div class="h-slogan">
-      <div class="s-every slap" style="animation-delay:.3s">${im('everything', 'Everything', 'eager')}</div>
-      <div class="s-almost slap" style="animation-delay:.38s">${im('is-almost', 'is almost', 'eager')}</div>
-      <div class="s-some slap" style="animation-delay:.46s">${im('something', 'Something', 'eager')}</div>
-      <div class="s-more slap" style="animation-delay:.54s">${im('and-many-more', 'and many more', 'eager')}</div>
-    </div>
-    <div class="h-info slap" style="animation-delay:.6s">
-      <div class="count" aria-label="Aftellen naar Horst 2027">
-        <span class="label">nog</span>
-        <span class="count-big display" id="cd-d">000</span>
-        <span class="count-sub"><b>DAGEN</b><span id="cd-t">00:00:00</span></span>
-      </div>
-      <p class="place-big display">Vilvoorde <span>Asiat park</span></p>
-    </div>
+    <p class="p p-place display slap" style="animation-delay:.62s">Vilvoorde <span>Asiat park</span></p>
   </div>
 </section>
 
 <div class="tapes" aria-hidden="true">${tape('')}</div>
 
-<section class="stats" aria-label="Horst in cijfers (plaatshouder)">
-  ${stats.map((s) => `<div class="stat"><span class="stat-n display" data-count="${s.n}"${s.plus ? ' data-plus' : ''}>${s.n}</span><span class="label">${esc(s.l)}</span></div>`).join('')}
-</section>
-
 <section class="theme" data-bg="green" aria-labelledby="theme-h">
-  <div class="wrap theme-grid">
-    <h2 id="theme-h" class="theme-title display reveal">Everything is <i>almost</i> <span class="swap" data-words='${esc(JSON.stringify(swapWords))}'>something</span></h2>
-    <p class="theme-text reveal">${esc(site.theme.replace('Everything is almost something. ', ''))}</p>
+  <div class="theme-in">
+    <h2 id="theme-h" class="theme-title display">Everything is <i>almost</i> <span class="swap" data-words='${esc(JSON.stringify(swapWords))}'>something</span></h2>
+    <p class="theme-text">${esc(site.theme.replace('Everything is almost something. ', ''))}</p>
   </div>
 </section>
 
-<section class="sec" id="music" data-bg="purple" aria-labelledby="music-h">
-  <div class="wrap sec-head">
-    <h2 id="music-h" class="cluster music-cl">${stk('music-lime', 'Music', 'a')}${stk('music-pile', '', 'b')}${stk('music-blue', '', 'c')}</h2>
-    <div class="sec-meta"><span class="label">01</span><span class="label">${djs.length} namen + many more</span><span class="label">do 6 · vr 7 · za 8 mei</span></div>
-  </div>
-  <div class="wrap sec-intro">
-    <p class="reveal">Drie nachten lang draait alles om dansen. Van warme house en disco tot harde techno en bass: de line-up van Horst springt van hoek naar hoek. Klik op een naam voor meer.</p>
-    <p class="row reveal"><a class="btn" href="timetable.html">Timetable →</a></p>
-  </div>
-  <div class="bands">
-    ${bands}
-    <div class="band more reveal"><span class="band-img">${im('and-many-more', 'and many more')}</span><span class="band-meta"><span>status</span><span>namen volgen</span></span><span class="band-go"></span></div>
-  </div>
-  <div class="lw" aria-label="Volledige line-up (plaatshouder-namen)">${lw}</div>
-  <p class="wrap lw-note label">Alleen Objekt, Brodinski, Eris Drew, DJ Rum en DVS1 zijn echte namen. De rest is plaatshouder.</p>
-</section>
+<section class="prog" data-bg="purple" aria-label="Programma">
+  <div class="prog-grid">
+    <div class="pcol" id="music" aria-labelledby="music-h">
+      <div class="col-head">
+        <span class="label">01</span>
+        <h2 id="music-h" class="sr-only">Music</h2>
+        ${cyc(MUSICS, 'Music', '3.2/1', 'head')}
+      </div>
+      <p class="tiny">Drie nachten lang draait alles om dansen. Van warme house en disco tot harde techno en bass. <a href="timetable.html">Timetable →</a></p>
+      <div class="bands">
+        ${bands}
+        <div class="band more reveal"><span class="band-name display">And many more</span><span class="band-meta one"><span>namen volgen</span></span><span class="band-go"></span></div>
+      </div>
+      <p class="flow" aria-label="Volledige line-up (plaatshouder-namen)">${flow}</p>
+      <p class="label lw-note">Alleen Objekt, Brodinski, Eris Drew, DJ Rum en DVS1 zijn echte namen. De rest is plaatshouder.</p>
+    </div>
 
-<div class="tapes" aria-hidden="true">${tape('rev')}</div>
-
-<section class="sec" id="arts" data-bg="red" aria-labelledby="arts-h" style="padding-top:clamp(40px,6vw,80px)">
-  <div class="wrap sec-head">
-    <h2 id="arts-h" class="cluster art-cl">${stk('art-big', 'Art', 'a')}${stk('art-pile', '', 'b')}</h2>
-    <div class="sec-meta"><span class="label">02</span><span class="label">${artists.length} makers</span><span class="label">installaties · objecten · performance</span></div>
-  </div>
-  <div class="wrap sec-intro">
-    <p class="reveal">Overdag is Asiat park een tentoonstelling. Installaties, objecten, performances en workshops van makers die niet in hokjes denken. Je mag aanraken, meeplakken en meemaken.</p>
-    <p class="row reveal"><a class="btn" href="studio-vlaag.html">Studio Vlaag →</a></p>
-  </div>
-  <div class="bands">${artBands}</div>
-</section>
-
-<section class="sec" id="plak" data-bg="purple" aria-labelledby="plak-h" style="padding-top:clamp(40px,6vw,80px)">
-  <div class="wrap">
-    <h2 id="plak-h" class="sec-title display">Plak mee</h2>
-    <p class="sec-intro-one reveal">Op Horst praten we met stickers. Probeer het hier: kies een sticker, sleep hem op de muur en maak je eigen affiche. Dubbelklik wist een sticker.</p>
-    <div class="palette" role="group" aria-label="Stickers">${palette}</div>
-    <div class="plakwall" id="plakwall" aria-label="Plakmuur"><span class="plakhint label">klik op een sticker hierboven</span></div>
-    <p class="row" style="margin-top:14px"><button class="btn" id="wall-random">Schud er 8 bij</button><button class="btn light" id="wall-clear">Muur wissen</button></p>
+    <div class="pcol" id="arts" aria-labelledby="arts-h">
+      <div class="col-head">
+        <span class="label">02</span>
+        <h2 id="arts-h" class="sr-only">Arts</h2>
+        ${cyc(ARTS, 'Arts', '3.2/1', 'head')}
+      </div>
+      <p class="tiny">Overdag is Asiat park een tentoonstelling. Installaties, objecten, performances en workshops van makers die niet in hokjes denken. Je mag aanraken, meeplakken en meemaken.</p>
+      <div class="bands arts">${artBands}</div>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="practical" data-bg="green" aria-labelledby="practical-h" style="padding-top:clamp(40px,6vw,80px)">
-  <div class="wrap">
-    <h2 id="practical-h" class="sec-title display">Practical</h2>
-    <dl class="facts">${facts}</dl>
-
-    <h3 class="sub display reveal">Het terrein</h3>
-    <div class="mapgrid reveal">
+<section class="sec practical" id="practical" data-bg="green" aria-labelledby="practical-h">
+  <div class="pr-grid">
+    <div class="pr-left">
+      <div class="pr-title"><h2 id="practical-h" class="sec-title display">Practical</h2><span class="label">03 · alles voor je komt</span></div>
+      <dl class="facts">${facts}</dl>
+      <h3 class="sub display" id="tickets">Tickets</h3>
+      <div class="tiers">${tierHtml}</div>
+      <p class="label">Prijzen en ticketverkoop volgen. TODO: link invullen in <code>src/data.mjs</code>.</p>
+    </div>
+    <div class="pr-right">
+      <h3 class="sub display">Het terrein</h3>
       <div class="mapbox">${map}</div>
       <ul class="legend">${zones.map((z, i) => `<li class="lg" data-zone="${z.id}" tabindex="0"><span class="lg-n display">${pad2(i + 1)}</span><span><b class="display">${esc(z.name)}</b><span>${esc(z.text)}</span></span></li>`).join('')}</ul>
+      <p class="label">Schematisch en verzonnen, de echte plattegrond volgt.</p>
+      <nav class="links" aria-label="Meer info">
+        <a class="link-row" href="timetable.html"><span>Timetable</span><span>→</span></a>
+        <a class="link-row" href="faq.html"><span>FAQ</span><span>→</span></a>
+        <a class="link-row" href="about.html"><span>About</span><span>→</span></a>
+      </nav>
     </div>
-    <p class="label" style="margin-top:10px">Schematisch en verzonnen, de echte plattegrond volgt.</p>
-
-    <h3 class="sub display reveal" id="tickets">Tickets</h3>
   </div>
-  <div class="tiers">${tierHtml}</div>
-  <p class="wrap label" style="margin-top:12px">Prijzen en ticketverkoop volgen. TODO: link invullen in <code>src/data.mjs</code>.</p>
-  <nav class="links" aria-label="Meer info">
-    <a class="link-row" href="timetable.html"><span>Timetable</span><span>→</span></a>
-    <a class="link-row" href="faq.html"><span>FAQ</span><span>→</span></a>
-    <a class="link-row" href="about.html"><span>About</span><span>→</span></a>
-  </nav>
+</section>
+
+<section class="sec plak" id="plak" data-bg="purple" aria-labelledby="plak-h">
+  <div class="wrap">
+    <div class="plak-head"><h2 id="plak-h" class="sec-title display">Plak mee</h2><p class="tiny">Op Horst praten we met stickers. Kies een sticker, sleep hem op de muur en maak je eigen affiche. Dubbelklik wist een sticker.</p></div>
+    <div class="palette" role="group" aria-label="Stickers">${palette}</div>
+    <div class="plakwall" id="plakwall" aria-label="Plakmuur"><span class="plakhint label">klik op een sticker hierboven</span></div>
+    <p class="row" style="margin-top:10px"><button class="btn" id="wall-random">Schud er 8 bij</button><button class="btn light" id="wall-clear">Muur wissen</button></p>
+  </div>
 </section>
 
 <section class="stay" data-bg="red" aria-labelledby="stay-h">
-  <div class="wrap stay-in">
+  <div class="stay-in">
     <h2 id="stay-h" class="display">Stay<br>stuck</h2>
-    <div class="stay-col"><form id="newsletter" class="reveal" novalidate>
+    <form id="newsletter" novalidate>
       <p>Nieuws over line-up, arts en tickets in je mailbox. Geen spam, wel stickers.</p>
       <label class="label" for="em">E-mailadres</label>
       <div class="field"><input id="em" type="email" placeholder="jij@voorbeeld.be" autocomplete="email" required><button class="btn" type="submit">Plak me vast</button></div>
       <p class="label" id="nl-msg" aria-live="polite"></p>
     </form>
-    <span class="stk stay-stk" aria-hidden="true">${im('horst-green', '')}</span></div>
   </div>
 </section>`,
 });
