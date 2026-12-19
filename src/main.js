@@ -276,8 +276,18 @@
       };
       slots.forEach((s, k) => s.box.addEventListener('click', (e) => { e.preventDefault(); next(k); }));
       if (!reduce) {
-        const order = [0, 1, 2, 3, 4, 5]; let t = 0;
-        setInterval(() => { if (!document.hidden) next(order[t++ % order.length]); }, 450);
+        /* alleen stickers die in beeld zijn doen mee, zodat de ronde zonder wachttijd opnieuw begint */
+        const vis = new Set(slots.map((_, k) => k));
+        if ('IntersectionObserver' in window) {
+          vis.clear();
+          const io = new IntersectionObserver((es) => es.forEach((en) => { const k = slots.findIndex((s) => s.box === en.target); en.isIntersecting ? vis.add(k) : vis.delete(k); }), { threshold: 0.2 });
+          slots.forEach((s) => io.observe(s.box));
+        }
+        let t = 0;
+        setInterval(() => {
+          if (document.hidden) return;
+          for (let d = 0; d < slots.length; d++) { const k = (t + d) % slots.length; if (vis.has(k)) { next(k); t = k + 1; return; } }
+        }, 450);
       }
     }
     $$('[data-cyc]:not([data-sync])').forEach((box, bi) => {
