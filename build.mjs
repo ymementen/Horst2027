@@ -5,6 +5,7 @@ import { site, djs, artists, days, faq, practical, stats, swapWords, lineupWall,
 const OUT = 'docs';
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
+const BUILD = Date.now().toString(36);
 cpSync('src/img', `${OUT}/img`, { recursive: true });
 cpSync('src/fonts', `${OUT}/fonts`, { recursive: true });
 cpSync('src/style.css', `${OUT}/style.css`);
@@ -63,9 +64,9 @@ function page({ file, title, bg = 'green', current = '', body, desc }) {
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=${BUILD}">
 <script>document.documentElement.className='js'</script>
-<script src="main.js" defer></script>
+<script src="main.js?v=${BUILD}" defer></script>
 </head>
 <body data-bg="${bg}">
 <div class="bgs" aria-hidden="true"><div class="bg g-green"></div><div class="bg g-purple"></div><div class="bg g-red"></div></div>
