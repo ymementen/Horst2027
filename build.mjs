@@ -79,7 +79,7 @@ ${footer()}
 }
 
 const SIZES = {
-  'art1': [1600, 619], 'art2': [1600, 571], 'art3': [1600, 835], 'logo1': [1600, 495], 'logo2': [1600, 580], 'logo3': [1600, 720], 'logo4': [1600, 542], 'logo5': [1600, 533], 'logo6': [1600, 538], 'logo7': [1600, 477], 'logo8': [1600, 441], 'logo9': [1600, 937], 'logo10': [1600, 1641], 'may1': [1600, 406], 'may2': [1600, 729], 'may3': [1600, 866], 'may4': [1600, 994], 'music1': [1600, 457], 'music2': [1600, 663], 'music3': [1600, 364],
+  'art1': [1600, 619], 'art2': [1600, 571], 'art3': [1600, 835], 'logo1': [1600, 495], 'logo2': [1600, 580], 'logo3': [1600, 720], 'logo4': [1600, 542], 'logo5': [1600, 533], 'logo6': [1600, 538], 'logo7': [1600, 477], 'logo8': [1600, 441], 'logo9': [1600, 937], 'logo10': [1600, 1641], 'may1': [1600, 406], 'may2': [1600, 729], 'may3': [1600, 866], 'may4': [1600, 994], 'music1': [1600, 457], 'music2': [1600, 663], 'music3': [1600, 364], 'music4': [1600, 497],
   something: [1400, 502], 'is-almost': [1400, 472], 'and-many-more': [1400, 1297], objekt: [1400, 590],
   everything: [1428, 447], 'everything-box': [1428, 447], brodinski: [1400, 285], djrum: [1400, 527], dvs1: [1400, 583], 'eris-drew': [1400, 969],
 };
@@ -101,7 +101,7 @@ const bandBg = { objekt: 'cyan', brodinski: 'yellow', 'eris-drew': 'lime', djrum
 const LOGOS = ['logo4', 'logo5', 'logo6', 'logo3'];
 const SIXES = ['logo9', 'logo10', 'logo9'];
 const MAYS = ['may4', 'may2', 'may3'];
-const MUSICS = ['music3', 'music2', 'music1'];
+const MUSICS = ['music3', 'music4', 'music2', 'music1'];
 const ARTS = ['art1', 'art3', 'art2'];
 const HART = ['art1', { vt: 'va', t: 'ART' }, { vt: 'vb', t: 'ART' }];
 const HMUSIC = [{ vt: 'vc', t: 'MUSIC' }, 'music2', 'music2', 'music1'];
@@ -167,7 +167,7 @@ page({
     <div class="s s-logo slap">${cyc(['logo7', 'logo1', 'logo8', 'logo2'], 'Horst Festival', '3.3/1', '', true)}</div>
     <div class="s s-logo2 slap" style="animation-delay:.08s">${cyc(['logo4', 'logo5', 'logo1', 'logo6', 'logo3'], 'Horst', '2.85/1', '', true)}</div>
     <div class="s s-art slap" style="animation-delay:.16s">${cyc(['art1', 'art3', 'art2'], 'Art', '2.4/1', '', true)}</div>
-    <div class="s s-music slap" style="animation-delay:.24s">${cyc(['music3', 'music2', 'music1'], 'Music', '3.3/1', '', true)}</div>
+    <div class="s s-music slap" style="animation-delay:.24s">${cyc(['music3', 'music4', 'music2', 'music1'], 'Music', '3.3/1', '', true)}</div>
     <div class="s s-every slap" style="animation-delay:.32s">${im('everything-box', 'Everything', 'eager')}</div>
     <div class="s s-almost slap" style="animation-delay:.4s">${im('is-almost', 'is almost', 'eager')}</div>
     <div class="s s-some slap" style="animation-delay:.48s">${im('something', 'Something', 'eager')}</div>
