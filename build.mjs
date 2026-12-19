@@ -64,7 +64,7 @@ function page({ file, title, bg = 'green', current = '', body, desc }) {
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>if("scrollRestoration"in history)history.scrollRestoration="manual";if(!location.hash)scrollTo(0,0)</script>
+<script>if("scrollRestoration"in history)history.scrollRestoration="manual";(function(){try{var n=performance.getEntriesByType('navigation')[0],own=document.referrer&&document.referrer.indexOf(location.origin)===0;if(location.hash&&!own){history.replaceState(null,'',location.pathname+location.search)}if(!location.hash)scrollTo(0,0)}catch(e){}})()</script>
 <link rel="stylesheet" href="style.css?v=${BUILD}">
 <script>document.documentElement.className='js'</script>
 <script src="main.js?v=${BUILD}" defer></script>
