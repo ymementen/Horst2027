@@ -77,10 +77,13 @@ export const days = [
     key: 'do', label: 'DO', long: 'Donderdag 6 mei', bg: 'green',
     slots: [
       { t: '14:00', who: 'Arts open', where: 'Asiat park', type: 'arts' },
+      { t: '16:00', who: 'Workshop: tape + karton', where: 'Atelier', type: 'arts' },
       { t: '18:00', who: 'Doors', where: 'Poort', type: 'info' },
-      { t: '20:00', who: 'TBA', where: 'Weide', type: 'music' },
+      { t: '19:00', who: 'Hallo Hallo', where: 'Weide', type: 'music' },
+      { t: '20:30', who: 'Tante Turbo', where: 'Weide', type: 'music' },
       { t: '22:00', who: 'Eris Drew', where: 'Hal', type: 'music', slug: 'eris-drew' },
       { t: '00:00', who: 'DJ Rum', where: 'Hal', type: 'music' },
+      { t: '02:00', who: 'Motorik Marie', where: 'Toren', type: 'music' },
     ],
   },
   {
@@ -88,19 +91,25 @@ export const days = [
     slots: [
       { t: '14:00', who: 'Arts open', where: 'Asiat park', type: 'arts' },
       { t: '16:00', who: 'Studio Vlaag: plakken met je buren', where: 'Hoofdweide', type: 'arts', slug: 'studio-vlaag' },
-      { t: '20:00', who: 'TBA', where: 'Weide', type: 'music' },
+      { t: '18:00', who: 'Plastic Parade', where: 'Weide', type: 'music' },
+      { t: '20:00', who: 'Oranje Blok', where: 'Weide', type: 'music' },
+      { t: '21:30', who: 'Slow Loris Club', where: 'Toren', type: 'music' },
       { t: '23:00', who: 'Brodinski', where: 'Hal', type: 'music', slug: 'brodinski' },
       { t: '01:00', who: 'DVS1', where: 'Hal', type: 'music' },
+      { t: '03:00', who: 'Zondag Zonder', where: 'Poort', type: 'music' },
     ],
   },
   {
     key: 'za', label: 'ZA', long: 'Zaterdag 8 mei', bg: 'red',
     slots: [
       { t: '12:00', who: 'Arts open', where: 'Asiat park', type: 'arts' },
+      { t: '15:00', who: 'Performance: Collectief Pluche', where: 'Hoofdweide', type: 'arts' },
       { t: '18:00', who: 'Slotmoment Plakwerk', where: 'Hoofdweide', type: 'arts', slug: 'studio-vlaag' },
-      { t: '20:00', who: 'And many more', where: 'Weide', type: 'music' },
+      { t: '20:00', who: 'Korte Broek', where: 'Weide', type: 'music' },
+      { t: '21:30', who: 'La Vague Bleue', where: 'Toren', type: 'music' },
       { t: '23:30', who: 'Objekt', where: 'Hal', type: 'music', slug: 'objekt' },
-      { t: '01:00', who: 'Afterglow', where: 'Poort', type: 'info' },
+      { t: '01:30', who: 'Nachtbus 5', where: 'Hal', type: 'music' },
+      { t: '03:00', who: 'Afterglow', where: 'Poort', type: 'info' },
     ],
   },
 ];
@@ -126,3 +135,30 @@ export const practical = [
   { k: 'Bereikbaar', v: 'Trein, fiets, tram (route volgt)' },
   { k: 'Leeftijd', v: 'TODO: invullen' },
 ];
+
+// ───── verzonnen plaatshouder-inhoud (TODO: vervangen door echte info) ─────
+export const stats = [
+  { n: 3, l: 'dagen', c: 'yellow' }, { n: 4, l: 'stages', c: 'cyan' }, { n: 40, l: 'acts', c: 'magenta', plus: true },
+  { n: 12, l: 'makers', c: 'lime' }, { n: 1, l: 'park', c: 'orange' },
+];
+export const swapWords = ['everything', 'a party', 'an object', 'a sticker', 'art', 'a sound', 'you', 'everything'];
+// Volledige line-up-wand. Alle niet-echte namen zijn grappige plaatshouders.
+export const lineupWall = [
+  { day: 'DO 6 MEI', bg: 'yellow', rows: [['ERIS DREW', 'DJ RUM'], ['NOOR KALEIDO'], ['TANTE TURBO', 'ZWART GAT'], ['KLEIN VERZET'], ['HALLO HALLO', 'MOTORIK MARIE'], ['BETON & BLOEM']] },
+  { day: 'VR 7 MEI', bg: 'cyan', rows: [['BRODINSKI'], ['DVS1', 'SLOW LORIS CLUB'], ['PLASTIC PARADE'], ['ORANJE BLOK', 'DJ SNIPPER'], ['CRASH COURSE'], ['ZONDAG ZONDER']] },
+  { day: 'ZA 8 MEI', bg: 'magenta', rows: [['OBJEKT'], ['LA VAGUE BLEUE', 'KORTE BROEK'], ['FRITUUR FUTURISM'], ['GROTE MOND', 'NACHTBUS 5'], ['PAPIEREN MAAN'], ['AND MANY MORE']] },
+];
+export const zones = [
+  { id: 'poort', name: 'Poort', text: 'Ingang, bagcheck, sticker-balie en infopunt.' },
+  { id: 'hal', name: 'Hal', text: 'De grote nachtzaal. Eris Drew, Brodinski, Objekt en de rest van de headliners.' },
+  { id: 'weide', name: 'Weide', text: 'Open podium voor de vroege uren en de zonsondergang.' },
+  { id: 'toren', name: 'Toren', text: 'Kleine stage tegen de koeltorens, voor het late werk.' },
+  { id: 'hoofdweide', name: 'Hoofdweide', text: 'Arts: installaties, performances en Plakwerk van Studio Vlaag.' },
+  { id: 'food', name: 'Food + water', text: 'Eetkramen, gratis water en schaduw.' },
+];
+export const tiers = [
+  { name: 'Day', price: '€ XX', c: 'cyan', items: ['1 dag naar keuze', 'Arts + music', 'Toegang alle stages'] },
+  { name: 'Weekend', price: '€ XXX', c: 'yellow', items: ['Do + vr + za', 'Arts + music', 'Gratis sticker-pack'], hot: true },
+  { name: 'Camping', price: '€ XX', c: 'lime', items: ['Plek op de camping', 'Enkel met weekendticket', 'Douches + water'] },
+];
+export const manifest = ['Geen hokjes', 'Aanraken mag', 'Plak mee', 'Dag en nacht', 'Alles is bijna'];

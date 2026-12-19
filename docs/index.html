@@ -34,7 +34,7 @@
 
 <section class="hero" data-bg="green" aria-label="Horst 2027">
   <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Something is almost everything.</h1>
-  <div class="wall">
+  <div class="wall" id="wall-hero">
     <div class="cell c-logo slap"><img src="img/horst-blue.webp" alt="Horst Festival" width="711" height="211" loading="eager"></div>
     <div class="cell c-some slap" style="animation-delay:.08s"><img src="img/something.webp" alt="Something" width="1400" height="502" loading="eager"></div>
     <div class="cell c-date slap" style="animation-delay:.16s">
@@ -44,7 +44,12 @@
     <div class="cell c-almost slap" style="animation-delay:.24s"><img src="img/is-almost.webp" alt="is almost" width="1400" height="472" loading="eager"></div>
     <div class="cell c-every slap" style="animation-delay:.32s"><img src="img/everything.webp" alt="Everything" width="1400" height="419" loading="eager"></div>
     <div class="cell c-more slap" style="animation-delay:.4s"><img src="img/and-many-more.webp" alt="and many more" width="1400" height="1297" loading="eager"></div>
-    <div class="cell c-place slap" style="animation-delay:.48s">
+    <div class="cell c-count slap" style="animation-delay:.48s" aria-label="Aftellen naar Horst 2027">
+      <span class="label">nog</span>
+      <span class="count-big display" id="cd-d">000</span>
+      <span class="count-sub"><b>DAGEN</b><span id="cd-t">00:00:00</span></span>
+    </div>
+    <div class="cell c-place slap" style="animation-delay:.56s">
       <span class="place-big display">Vilvoorde <span>Asiat park</span></span>
       <span class="place-small label"><span>Arts overdag</span><span>Music ’s nachts</span><span>3 dagen</span></span>
     </div>
@@ -53,9 +58,13 @@
 
 <div class="tapes" aria-hidden="true"><div class="tape "><div class="tape-in"><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span></div></div><div class="tape rev hollow"><div class="tape-in"><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span></div></div></div>
 
+<section class="stats" aria-label="Horst in cijfers (plaatshouder)">
+  <div class="stat" style="--bg:var(--yellow)"><span class="stat-n display" data-count="3">3</span><span class="label">dagen</span></div><div class="stat" style="--bg:var(--cyan)"><span class="stat-n display" data-count="4">4</span><span class="label">stages</span></div><div class="stat" style="--bg:var(--magenta)"><span class="stat-n display" data-count="40" data-plus>40</span><span class="label">acts</span></div><div class="stat" style="--bg:var(--lime)"><span class="stat-n display" data-count="12">12</span><span class="label">makers</span></div><div class="stat" style="--bg:var(--orange)"><span class="stat-n display" data-count="1">1</span><span class="label">park</span></div>
+</section>
+
 <section class="theme" data-bg="green" aria-labelledby="theme-h">
   <div class="wrap theme-grid">
-    <h2 id="theme-h" class="theme-title display reveal">Something is <i>almost</i> everything</h2>
+    <h2 id="theme-h" class="theme-title display reveal">Something is <i>almost</i> <span class="swap" data-words='[&quot;everything&quot;,&quot;a party&quot;,&quot;an object&quot;,&quot;a sticker&quot;,&quot;art&quot;,&quot;a sound&quot;,&quot;you&quot;,&quot;everything&quot;]'>everything</span></h2>
     <p class="theme-text reveal">Een geluid, een object, een sticker op je jas: op Horst kan bijna alles een ding worden. Drie dagen lang plakt Asiat park vol met muziek en kunst die in geen enkel hokje past.</p>
   </div>
 </section>
@@ -78,6 +87,20 @@
 <div class="band reveal" style="--bg:var(--orange)"><span class="band-img"><img src="img/dvs1.webp" alt="DVS1" width="1400" height="583" loading="lazy"></span><span class="band-meta"><span>dag</span><span>vr 7 mei</span><span>uur</span><span>01:00 – 03:00</span><span>stage</span><span>Hal</span></span><span class="band-go"></span></div>
     <div class="band more reveal" style="--bg:var(--white)"><span class="band-img"><img src="img/and-many-more.webp" alt="and many more" width="1400" height="1297" loading="lazy"></span><span class="band-meta"><span>status</span><span>namen volgen</span></span><span class="band-go"></span></div>
   </div>
+  <div class="lw" aria-label="Volledige line-up (plaatshouder-namen)">
+  <div class="lw-day" style="--bg:var(--yellow)">
+    <div class="lw-head"><span class="display">DO 6 MEI</span><span class="label">full line-up</span></div>
+    <div class="lw-row r0"><span class="fit">ERIS DREW ★ DJ RUM</span></div><div class="lw-row r1"><span class="fit">NOOR KALEIDO</span></div><div class="lw-row r2"><span class="fit">TANTE TURBO ★ ZWART GAT</span></div><div class="lw-row r3"><span class="fit">KLEIN VERZET</span></div><div class="lw-row r0"><span class="fit">HALLO HALLO ★ MOTORIK MARIE</span></div><div class="lw-row r1"><span class="fit">BETON &amp; BLOEM</span></div>
+  </div>
+  <div class="lw-day" style="--bg:var(--cyan)">
+    <div class="lw-head"><span class="display">VR 7 MEI</span><span class="label">full line-up</span></div>
+    <div class="lw-row r0"><span class="fit">BRODINSKI</span></div><div class="lw-row r1"><span class="fit">DVS1 ★ SLOW LORIS CLUB</span></div><div class="lw-row r2"><span class="fit">PLASTIC PARADE</span></div><div class="lw-row r3"><span class="fit">ORANJE BLOK ★ DJ SNIPPER</span></div><div class="lw-row r0"><span class="fit">CRASH COURSE</span></div><div class="lw-row r1"><span class="fit">ZONDAG ZONDER</span></div>
+  </div>
+  <div class="lw-day" style="--bg:var(--magenta)">
+    <div class="lw-head"><span class="display">ZA 8 MEI</span><span class="label">full line-up</span></div>
+    <div class="lw-row r0"><span class="fit">OBJEKT</span></div><div class="lw-row r1"><span class="fit">LA VAGUE BLEUE ★ KORTE BROEK</span></div><div class="lw-row r2"><span class="fit">FRITUUR FUTURISM</span></div><div class="lw-row r3"><span class="fit">GROTE MOND ★ NACHTBUS 5</span></div><div class="lw-row r0"><span class="fit">PAPIEREN MAAN</span></div><div class="lw-row r1"><span class="fit">AND MANY MORE</span></div>
+  </div></div>
+  <p class="wrap lw-note label">Alleen Objekt, Brodinski, Eris Drew, DJ Rum en DVS1 zijn echte namen. De rest is plaatshouder.</p>
 </section>
 
 <div class="tapes" aria-hidden="true"><div class="tape rev"><div class="tape-in"><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span><span>HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ SOMETHING IS ALMOST EVERYTHING ★ AND MANY MORE ★ </span></div></div></div>
@@ -92,13 +115,28 @@
     <p class="reveal">Overdag is Asiat park een tentoonstelling. Installaties, objecten, performances en workshops van makers die niet in hokjes denken. Je mag aanraken, meeplakken en meemaken.</p>
     <p></p>
   </div>
-  <div class="tiles">
-    <a class="tile feature reveal" style="--bg:var(--yellow)" href="studio-vlaag.html"><span class="tile-n">01</span><span class="go">↗</span><span><span class="tile-name display">Studio Vlaag</span><span class="tile-note">Plakwerk (installatie)</span></span></a>
+  <div class="tiles"><a class="tile feature pat pat-rays reveal" style="--bg:var(--magenta)" href="studio-vlaag.html"><span class="tile-n">01</span><span class="go">↗</span><span class="feat-in"><span class="tile-name display">Studio Vlaag</span><span class="tile-note">Plakwerk (installatie)</span></span></a>
+<div class="tile pat p-dots reveal" style="--bg:var(--yellow)" aria-hidden="true"><span class="tile-n">beeld volgt</span></div>
 <div class="tile reveal" style="--bg:var(--cyan)"><span class="tile-n">02</span><span><span class="tile-name display">Collectief Pluche</span><span class="tile-note">textiel / performance</span></span></div>
 <div class="tile reveal" style="--bg:var(--lime)"><span class="tile-n">03</span><span><span class="tile-name display">Atelier Nul</span><span class="tile-note">licht / geluid</span></span></div>
+<div class="tile pat p-stripes reveal" style="--bg:var(--orange)" aria-hidden="true"><span class="tile-n">beeld volgt</span></div>
 <div class="tile reveal" style="--bg:var(--white)"><span class="tile-n">04</span><span><span class="tile-name display">Duo Halfzacht</span><span class="tile-note">beeldhouwwerk</span></span></div>
-<div class="tile reveal" style="--bg:var(--magenta)"><span class="tile-n">05</span><span><span class="tile-name display">Bureau Stekker</span><span class="tile-note">interactieve objecten</span></span></div>
-<div class="tile reveal" style="--bg:var(--yellow)"><span class="tile-n">06</span><span><span class="tile-name display">Mevrouw Klei</span><span class="tile-note">keramiek / workshop</span></span></div>
+<div class="tile reveal" style="--bg:var(--yellow)"><span class="tile-n">05</span><span><span class="tile-name display">Bureau Stekker</span><span class="tile-note">interactieve objecten</span></span></div>
+<div class="tile pat p-check reveal" style="--bg:var(--cyan)" aria-hidden="true"><span class="tile-n">beeld volgt</span></div>
+<div class="tile reveal" style="--bg:var(--magenta)"><span class="tile-n">06</span><span><span class="tile-name display">Mevrouw Klei</span><span class="tile-note">keramiek / workshop</span></span></div></div>
+</section>
+
+<section class="sec" id="plak" data-bg="purple" aria-labelledby="plak-h" style="padding-top:clamp(40px,6vw,80px)">
+  
+<div class="sec-bar" style="--fill:var(--lime)"><div class="wrap">
+  <h2 id="plak-h" class="sec-title display">PLAK MEE</h2>
+  <div class="sec-meta"><span class="label">03</span><span class="label">sleep · dubbelklik wist</span><span class="label">jouw muur</span></div>
+</div></div>
+  <div class="wrap">
+    <p class="sec-intro-one reveal">Op Horst praten we met stickers. Probeer het hier: kies een sticker, sleep hem op de muur en maak je eigen affiche. Dubbelklik wist een sticker.</p>
+    <div class="palette" role="group" aria-label="Stickers"><button class="pal" data-img="something" aria-label="Plak sticker something"><img src="img/something.webp" alt="" width="1400" height="502" loading="lazy"></button><button class="pal" data-img="is-almost" aria-label="Plak sticker is-almost"><img src="img/is-almost.webp" alt="" width="1400" height="472" loading="lazy"></button><button class="pal" data-img="everything" aria-label="Plak sticker everything"><img src="img/everything.webp" alt="" width="1400" height="419" loading="lazy"></button><button class="pal" data-img="and-many-more" aria-label="Plak sticker and-many-more"><img src="img/and-many-more.webp" alt="" width="1400" height="1297" loading="lazy"></button><button class="pal" data-img="objekt" aria-label="Plak sticker objekt"><img src="img/objekt.webp" alt="" width="1400" height="590" loading="lazy"></button><button class="pal" data-img="brodinski" aria-label="Plak sticker brodinski"><img src="img/brodinski.webp" alt="" width="1400" height="285" loading="lazy"></button><button class="pal" data-img="djrum" aria-label="Plak sticker djrum"><img src="img/djrum.webp" alt="" width="1400" height="527" loading="lazy"></button><button class="pal" data-img="dvs1" aria-label="Plak sticker dvs1"><img src="img/dvs1.webp" alt="" width="1400" height="583" loading="lazy"></button><button class="pal" data-img="eris-drew" aria-label="Plak sticker eris-drew"><img src="img/eris-drew.webp" alt="" width="1400" height="969" loading="lazy"></button><button class="pal" data-img="horst-yellow" aria-label="Plak sticker horst-yellow"><img src="img/horst-yellow.webp" alt="" width="711" height="210" loading="lazy"></button><button class="pal" data-img="horst-blue" aria-label="Plak sticker horst-blue"><img src="img/horst-blue.webp" alt="" width="711" height="211" loading="lazy"></button><button class="pal txt" data-text="MORE" data-c="magenta" aria-label="Plak tekst MORE">MORE</button><button class="pal txt" data-text="OK" data-c="lime" aria-label="Plak tekst OK">OK</button><button class="pal txt" data-text="?!" data-c="cyan" aria-label="Plak tekst ?!">?!</button><button class="pal txt" data-text="★★★" data-c="orange" aria-label="Plak tekst ★★★">★★★</button><button class="pal txt" data-text="06–08" data-c="yellow" aria-label="Plak tekst 06–08">06–08</button><button class="pal txt" data-text="PLAK" data-c="white" aria-label="Plak tekst PLAK">PLAK</button><button class="pal txt" data-text="HORST" data-c="magenta" aria-label="Plak tekst HORST">HORST</button><button class="pal txt" data-text="YES" data-c="lime" aria-label="Plak tekst YES">YES</button></div>
+    <div class="plakwall" id="plakwall" aria-label="Plakmuur"><span class="plakhint label">klik op een sticker hierboven</span></div>
+    <p class="row" style="margin-top:14px"><button class="btn" id="wall-random">Schud er 8 bij</button><button class="btn light" id="wall-clear">Muur wissen</button></p>
   </div>
 </section>
 
@@ -106,30 +144,76 @@
   
 <div class="sec-bar" style="--fill:var(--magenta)"><div class="wrap">
   <h2 id="practical-h" class="sec-title display">PRACTICAL</h2>
-  <div class="sec-meta"><span class="label">03</span><span class="label">alles voor je komt</span><span class="label">zie ook FAQ</span></div>
+  <div class="sec-meta"><span class="label">04</span><span class="label">alles voor je komt</span><span class="label">zie ook FAQ</span></div>
 </div></div>
   <div class="wrap" style="padding-top:clamp(24px,3vw,44px)">
-    <dl class="facts">
-      <div class="fact reveal"><dt class="label">Wanneer</dt><dd>do 6 – za 8 mei 2027</dd></div>
+    <dl class="facts"><div class="fact reveal"><dt class="label">Wanneer</dt><dd>do 6 – za 8 mei 2027</dd></div>
 <div class="fact reveal"><dt class="label">Waar</dt><dd>Asiat park, Vilvoorde</dd></div>
 <div class="fact reveal"><dt class="label">Uren</dt><dd>Arts overdag, muziek ’s avonds (voorlopig)</dd></div>
 <div class="fact reveal"><dt class="label">Tickets</dt><dd>Via de TICKET-knop</dd></div>
 <div class="fact reveal"><dt class="label">Bereikbaar</dt><dd>Trein, fiets, tram (route volgt)</dd></div>
-<div class="fact reveal"><dt class="label">Leeftijd</dt><dd>TODO: invullen</dd></div>
-    </dl>
-    <div class="tickets reveal" id="tickets">
-      <div>
-        <h3 class="display">Tickets</h3>
-        <p>Ticketverkoop start binnenkort. TODO: link en prijzen invullen in <code>src/data.mjs</code>.</p>
-      </div>
-      <a class="btn" href="faq.html">Eerst de FAQ →</a>
+<div class="fact reveal"><dt class="label">Leeftijd</dt><dd>TODO: invullen</dd></div></dl>
+
+    <h3 class="sub display reveal">Het terrein</h3>
+    <div class="mapgrid reveal">
+      <div class="mapbox">
+<svg class="map" viewBox="0 0 800 480" role="img" aria-label="Schematische plattegrond van Asiat park (plaatshouder)">
+  <path d="M0 462 Q200 410 400 452 T800 440 V480 H0Z" fill="var(--blue)" stroke="#000" stroke-width="4"/>
+  <path d="M40 90 L220 30 L520 50 L760 120 L770 330 L600 440 L260 430 L60 360 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M115 335 C 220 320 300 300 380 250 S 450 215 480 215" fill="none" stroke="#000" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>
+  <g class="zone" data-zone="hoofdweide" tabindex="0"><path d="M200 70 L410 58 L430 135 L225 155Z" fill="var(--lime)"/><text x="300" y="112">HOOFDWEIDE</text></g>
+  <g class="zone" data-zone="hal" tabindex="0"><rect x="470" y="150" width="210" height="130" fill="var(--magenta)"/><text x="575" y="224">HAL</text></g>
+  <g class="zone" data-zone="weide" tabindex="0"><ellipse cx="290" cy="250" rx="105" ry="62" fill="var(--cyan)"/><text x="290" y="258">WEIDE</text></g>
+  <g class="zone" data-zone="toren" tabindex="0"><circle cx="640" cy="350" r="40" fill="var(--orange)"/><circle cx="715" cy="318" r="30" fill="var(--orange)"/><text x="645" y="358">TOREN</text></g>
+  <g class="zone" data-zone="food" tabindex="0"><rect x="340" y="340" width="150" height="56" fill="var(--yellow)"/><text x="415" y="376">FOOD</text></g>
+  <g class="zone" data-zone="poort" tabindex="0"><rect x="62" y="305" width="115" height="72" fill="var(--yellow)" transform="rotate(-8 120 340)"/><text x="118" y="347" transform="rotate(-8 120 340)">POORT</text></g>
+</svg></div>
+      <ul class="legend"><li class="lg" data-zone="poort" tabindex="0"><span class="lg-n display">01</span><span><b class="display">Poort</b><span>Ingang, bagcheck, sticker-balie en infopunt.</span></span></li><li class="lg" data-zone="hal" tabindex="0"><span class="lg-n display">02</span><span><b class="display">Hal</b><span>De grote nachtzaal. Eris Drew, Brodinski, Objekt en de rest van de headliners.</span></span></li><li class="lg" data-zone="weide" tabindex="0"><span class="lg-n display">03</span><span><b class="display">Weide</b><span>Open podium voor de vroege uren en de zonsondergang.</span></span></li><li class="lg" data-zone="toren" tabindex="0"><span class="lg-n display">04</span><span><b class="display">Toren</b><span>Kleine stage tegen de koeltorens, voor het late werk.</span></span></li><li class="lg" data-zone="hoofdweide" tabindex="0"><span class="lg-n display">05</span><span><b class="display">Hoofdweide</b><span>Arts: installaties, performances en Plakwerk van Studio Vlaag.</span></span></li><li class="lg" data-zone="food" tabindex="0"><span class="lg-n display">06</span><span><b class="display">Food + water</b><span>Eetkramen, gratis water en schaduw.</span></span></li></ul>
     </div>
+    <p class="label" style="margin-top:10px">Schematisch en verzonnen, de echte plattegrond volgt.</p>
+
+    <h3 class="sub display reveal" id="tickets">Tickets</h3>
+    <div class="tiers">
+  <div class="tier reveal" style="--bg:var(--cyan)">
+    
+    <h4 class="display">Day</h4>
+    <p class="price display">€ XX</p>
+    <ul><li>1 dag naar keuze</li><li>Arts + music</li><li>Toegang alle stages</li></ul>
+    <span class="btn soon">Binnenkort</span>
+  </div>
+  <div class="tier reveal hot" style="--bg:var(--yellow)">
+    <span class="hotsticker" aria-hidden="true">BEST<br>DEAL</span>
+    <h4 class="display">Weekend</h4>
+    <p class="price display">€ XXX</p>
+    <ul><li>Do + vr + za</li><li>Arts + music</li><li>Gratis sticker-pack</li></ul>
+    <span class="btn soon">Binnenkort</span>
+  </div>
+  <div class="tier reveal" style="--bg:var(--lime)">
+    
+    <h4 class="display">Camping</h4>
+    <p class="price display">€ XX</p>
+    <ul><li>Plek op de camping</li><li>Enkel met weekendticket</li><li>Douches + water</li></ul>
+    <span class="btn soon">Binnenkort</span>
+  </div></div>
+    <p class="label" style="margin-top:12px">Prijzen en ticketverkoop volgen. TODO: link invullen in <code>src/data.mjs</code>.</p>
   </div>
   <nav class="links" aria-label="Meer info">
     <a class="link-row" style="--bg:var(--cyan)" href="timetable.html"><span>Timetable</span><span>→</span></a>
     <a class="link-row" style="--bg:var(--yellow)" href="faq.html"><span>FAQ</span><span>→</span></a>
     <a class="link-row" style="--bg:var(--magenta)" href="about.html"><span>About</span><span>→</span></a>
   </nav>
+</section>
+
+<section class="stay" data-bg="red" aria-labelledby="stay-h">
+  <div class="wrap stay-in">
+    <h2 id="stay-h" class="display">Stay<br>stuck</h2>
+    <form id="newsletter" class="reveal" novalidate>
+      <p>Nieuws over line-up, arts en tickets in je mailbox. Geen spam, wel stickers.</p>
+      <label class="label" for="em">E-mailadres</label>
+      <div class="field"><input id="em" type="email" placeholder="jij@voorbeeld.be" autocomplete="email" required><button class="btn" type="submit">Plak me vast</button></div>
+      <p class="label" id="nl-msg" aria-live="polite"></p>
+    </form>
+  </div>
 </section>
 </main>
 

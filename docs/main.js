@@ -124,4 +124,126 @@
     const h = location.hash.slice(1);
     if (tabs.some((t) => t.dataset.day === h)) show(h, false);
   }
+
+  /* ═════ UPGRADE ═════ */
+  const $ = (q, r = document) => r.querySelector(q);
+  const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+
+  /* Aftellen naar do 6 mei 2027, 18:00 (Brussel) */
+  const cd = $('#cd-d');
+  if (cd) {
+    const target = new Date('2027-05-06T18:00:00+02:00').getTime();
+    const tick = () => {
+      let d = Math.max(0, target - Date.now());
+      const days = Math.floor(d / 864e5); d -= days * 864e5;
+      const h = Math.floor(d / 36e5); d -= h * 36e5;
+      const m = Math.floor(d / 6e4); d -= m * 6e4;
+      const sec = Math.floor(d / 1e3);
+      cd.textContent = String(days).padStart(3, '0');
+      $('#cd-t').textContent = [h, m, sec].map((x) => String(x).padStart(2, '0')).join(':');
+    };
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* Muis-parallax op de hero-wand */
+  const wallEl = $('#wall-hero');
+  if (wallEl && !coarse && !reduce) {
+    wallEl.addEventListener('pointermove', (e) => {
+      const r = wallEl.getBoundingClientRect();
+      wallEl.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      wallEl.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    wallEl.addEventListener('pointerleave', () => { wallEl.style.setProperty('--px', 0); wallEl.style.setProperty('--py', 0); });
+    $$('.cell img', wallEl).forEach((img, i) => img.style.setProperty('--k', (6 + (i % 4) * 5) + 'px'));
+    wallEl.style.cssText += ';';
+  }
+
+  /* Woordwissel in de titel */
+  const swap = $('.swap');
+  if (swap && !reduce) {
+    const words = JSON.parse(swap.dataset.words);
+    let i = 0;
+    setInterval(() => {
+      swap.classList.add('out');
+      setTimeout(() => { i = (i + 1) % words.length; swap.textContent = words[i]; swap.classList.remove('out'); swap.style.animation = 'none'; void swap.offsetWidth; swap.style.animation = ''; }, 260);
+    }, 2200);
+  }
+
+  /* Tellers */
+  const counters = $$('[data-count]');
+  if (counters.length) {
+    const run = (el) => {
+      const n = +el.dataset.count, plus = 'plus' in el.dataset;
+      if (reduce) { el.textContent = n + (plus ? '+' : ''); return; }
+      const t0 = performance.now(), dur = 1400;
+      const f = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + (k === 1 && plus ? '+' : ''); if (k < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    };
+    const io3 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io3.unobserve(e.target); } }), { threshold: 0.4 });
+    counters.forEach((c) => { c.textContent = '0'; io3.observe(c); });
+  }
+
+  /* Line-up-wand: elke rij vult de volle breedte */
+  const fits = $$('.fit');
+  const fit = () => fits.forEach((el) => {
+    const row = el.parentElement, cs = getComputedStyle(row);
+    const avail = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    el.style.fontSize = '100px';
+    const w = el.getBoundingClientRect().width;
+    el.style.fontSize = Math.min(avail / w * 100, 340) + 'px';
+  });
+  if (fits.length) { (document.fonts?.ready || Promise.resolve()).then(fit); addEventListener('resize', fit); }
+
+  /* Plattegrond: zone <-> legenda */
+  const link = (el, on) => { const z = el.dataset.zone; $$(`[data-zone="${z}"]`).forEach((x) => x.classList.toggle('on', on)); };
+  $$('.zone, .lg').forEach((el) => {
+    el.addEventListener('pointerenter', () => link(el, true)); el.addEventListener('pointerleave', () => link(el, false));
+    el.addEventListener('focus', () => link(el, true)); el.addEventListener('blur', () => link(el, false));
+  });
+
+  /* Sticker-plakmuur */
+  const pw = $('#plakwall');
+  if (pw) {
+    const COLS = { magenta: '#ff00ff', lime: '#ccec19', cyan: '#00f5e0', orange: '#ff4500', yellow: '#fff200', white: '#fff', red: '#ff0031' };
+    const hint = $('.plakhint', pw);
+    let z = 1;
+    const place = (el, x, y) => { el.style.left = x + 'px'; el.style.top = y + 'px'; };
+    const add = (src, x, y) => {
+      const r = pw.getBoundingClientRect();
+      if (x == null) { x = r.width * (0.15 + Math.random() * 0.7); y = r.height * (0.2 + Math.random() * 0.6); }
+      let el;
+      if (src.img) {
+        el = document.createElement('img'); el.src = `img/${src.img}.webp`; el.alt = ''; el.draggable = false;
+        el.style.setProperty('--w', Math.round(Math.min(r.width * 0.5, 160 + Math.random() * 260)) + 'px');
+      } else {
+        el = document.createElement('span'); el.textContent = src.text; el.className = 'ts';
+        el.style.setProperty('--bgc', COLS[src.c] || '#fff'); el.style.setProperty('--fs', Math.round(46 + Math.random() * 70) + 'px');
+      }
+      el.classList.add('wi');
+      el.style.setProperty('--r', (Math.random() * 30 - 15).toFixed(1) + 'deg');
+      el.style.zIndex = ++z; place(el, x, y);
+      let ox, oy, sx, sy, id = null;
+      el.addEventListener('pointerdown', (e) => { id = e.pointerId; el.setPointerCapture(id); sx = e.clientX; sy = e.clientY; ox = parseFloat(el.style.left); oy = parseFloat(el.style.top); el.classList.add('drag'); el.style.zIndex = ++z; e.preventDefault(); });
+      el.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; const r2 = pw.getBoundingClientRect(); place(el, Math.max(0, Math.min(r2.width, ox + e.clientX - sx)), Math.max(0, Math.min(r2.height, oy + e.clientY - sy))); });
+      const end = (e) => { if (e.pointerId === id) { id = null; el.classList.remove('drag'); } };
+      el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+      el.addEventListener('dblclick', () => el.remove());
+      pw.appendChild(el); hint && (hint.style.display = 'none');
+    };
+    /* startmuur: een paar stickers staan er al */
+    const seed = [['everything', .3, .2], ['horst-blue', .72, .24], ['something', .62, .62], ['is-almost', .22, .66], ['objekt', .86, .78], ['and-many-more', .08, .3]];
+    const seedRun = () => { const r = pw.getBoundingClientRect(); seed.forEach(([n, fx, fy]) => add({ img: n }, r.width * fx, r.height * fy)); [['MORE', 'magenta', .5, .45], ['06–08', 'yellow', .44, .85], ['★★★', 'cyan', .9, .5]].forEach(([t, c, fx, fy]) => add({ text: t, c }, r.width * fx, r.height * fy)); };
+    seedRun();
+    $$('.pal').forEach((b) => b.addEventListener('click', () => add(b.dataset.img ? { img: b.dataset.img } : { text: b.dataset.text, c: b.dataset.c })));
+    $('#wall-random')?.addEventListener('click', () => { const bs = $$('.pal'); for (let i = 0; i < 8; i++) { const b = bs[Math.floor(Math.random() * bs.length)]; setTimeout(() => add(b.dataset.img ? { img: b.dataset.img } : { text: b.dataset.text, c: b.dataset.c }), i * 90); } });
+    $('#wall-clear')?.addEventListener('click', () => { $$('.wi', pw).forEach((x) => x.remove()); hint && (hint.style.display = ''); });
+  }
+
+  /* Nieuwsbrief (nog niet gekoppeld) */
+  const nl = $('#newsletter');
+  nl?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = $('#em').value.trim(), msg = $('#nl-msg');
+    msg.textContent = /^\S+@\S+\.\S+$/.test(v) ? 'Vastgeplakt! (TODO: koppel een mailinglijst)' : 'Dat lijkt geen e-mailadres.';
+  });
 })();
