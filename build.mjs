@@ -80,7 +80,7 @@ ${footer()}
 
 const SIZES = {
   something: [1400, 502], 'is-almost': [1400, 472], 'and-many-more': [1400, 1297], objekt: [1400, 590],
-  everything: [1428, 447], brodinski: [1400, 285], djrum: [1400, 527], dvs1: [1400, 583], 'eris-drew': [1400, 969],
+  everything: [1428, 447], 'everything-box': [1428, 447], brodinski: [1400, 285], djrum: [1400, 527], dvs1: [1400, 583], 'eris-drew': [1400, 969],
   'horst-yellow': [711, 210], 'horst-blue': [711, 211],
   'may-pile': [561, 619], 'may-red': [447, 113], 'horst-oval': [572, 167], 'horst-green': [555, 201], 'six-burst': [385, 393], 'six-yellow': [385, 184],
   'six-dots': [381, 211], 'may-purple': [463, 210], 'may-script': [560, 264], 'music-orange': [517, 186], 'music-lime': [540, 195], 'music-pile': [566, 351], 'music-blue': [538, 154], 'art-pile': [575, 501], 'art-big': [539, 208],
@@ -105,6 +105,8 @@ const SIXES = ['six-dots', 'six-burst', 'six-yellow'];
 const MAYS = ['may-red', 'may-purple', 'may-script'];
 const MUSICS = ['music-lime', 'music-orange', 'music-blue', 'music-pile'];
 const ARTS = ['art-big', 'art-pile', { vt: 'va', t: 'ARTS' }, { vt: 'vb', t: 'ART' }];
+const HART = ['art-big', { vt: 'va', t: 'ART' }, { vt: 'vb', t: 'ART' }];
+const HMUSIC = [{ vt: 'vc', t: 'MUSIC' }, 'music-lime', 'music-orange', 'music-blue'];
 const cyc = (items, label, ar = '3/1', cls = '', eager = false) => `<div class="cyc ${cls}" data-cyc role="img" aria-label="${esc(label)}" style="--ar:${ar}">${items.map((it, i) => (typeof it === 'string'
   ? `<img class="cy${i ? '' : ' on'}" src="img/${it}.webp" alt="" width="${SIZES[it][0]}" height="${SIZES[it][1]}"${eager || !i ? '' : ' loading="lazy"'}>`
   : `<span class="cy vt ${it.vt}${i ? '' : ' on'}" aria-hidden="true">${esc(it.t)}</span>`)).join('')}</div>`;
@@ -165,19 +167,22 @@ page({
   <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Everything is almost something.</h1>
   <div class="collage" id="wall-hero">
     <div class="p p-logo slap">${cyc(LOGOS, 'Horst Festival', '3.3/1', '', true)}</div>
-    <div class="p p-six slap" style="animation-delay:.1s">${cyc(SIXES, '6 tot 8', '1.5/1', '', true)}</div>
-    <div class="p p-may slap" style="animation-delay:.18s">${cyc(MAYS, 'mei', '2.2/1', '', true)}</div>
-    <p class="p p-sub display slap" style="animation-delay:.26s">2027 <span>do · vr · za</span></p>
-    <div class="p p-every slap" style="animation-delay:.2s">${im('everything', 'Everything', 'eager')}</div>
-    <div class="p p-almost slap" style="animation-delay:.3s">${im('is-almost', 'is almost', 'eager')}</div>
-    <div class="p p-some slap" style="animation-delay:.4s">${im('something', 'Something', 'eager')}</div>
-    <div class="p p-more slap" style="animation-delay:.5s">${im('and-many-more', 'and many more', 'eager')}</div>
-    <div class="p p-count slap" style="animation-delay:.56s" aria-label="Aftellen naar Horst 2027">
+    <div class="p p-art slap" style="animation-delay:.1s">${cyc(HART, 'Art', '2.6/1', '', true)}</div>
+    <span class="p p-amp slap" style="animation-delay:.18s" aria-hidden="true">&amp;</span>
+    <div class="p p-music slap" style="animation-delay:.22s">${cyc(HMUSIC, 'Music', '4/1', '', true)}</div>
+    <div class="p p-every slap" style="animation-delay:.3s">${im('everything-box', 'Everything', 'eager')}</div>
+    <div class="p p-almost slap" style="animation-delay:.38s">${im('is-almost', 'is almost', 'eager')}</div>
+    <div class="p p-some slap" style="animation-delay:.46s">${im('something', 'Something', 'eager')}</div>
+    <div class="p p-six slap" style="animation-delay:.52s">${cyc(SIXES, '6 tot 8', '1.5/1', '', true)}</div>
+    <div class="p p-may slap" style="animation-delay:.58s">${cyc(MAYS, 'mei', '2.2/1', '', true)}</div>
+    <p class="p p-sub display slap" style="animation-delay:.62s">2027 <span>do · vr · za</span></p>
+    <div class="p p-more slap" style="animation-delay:.66s">${im('and-many-more', 'and many more', 'eager')}</div>
+    <div class="p p-count slap" style="animation-delay:.7s" aria-label="Aftellen naar Horst 2027">
       <span class="label">nog</span>
       <span class="count-big display" id="cd-d">000</span>
       <span class="count-sub"><b>DAGEN</b><span id="cd-t">00:00:00</span></span>
     </div>
-    <p class="p p-place display slap" style="animation-delay:.62s">Vilvoorde <span>Asiat park</span></p>
+    <p class="p p-place display slap" style="animation-delay:.74s">Vilvoorde <span>Asiat park</span></p>
   </div>
 </section>
 
@@ -194,9 +199,8 @@ page({
   <div class="prog-grid">
     <div class="pcol" id="music" aria-labelledby="music-h">
       <div class="col-head">
-        <span class="label">01</span>
         <h2 id="music-h" class="sr-only">Music</h2>
-        ${cyc(MUSICS, 'Music', '3.2/1', 'head')}
+        ${cyc(HMUSIC, 'Music', '3.4/1', 'head')}
       </div>
       <p class="tiny">Drie nachten lang draait alles om dansen. Van warme house en disco tot harde techno en bass. <a href="timetable.html">Timetable →</a></p>
       <div class="bands">
@@ -209,12 +213,12 @@ page({
 
     <div class="pcol" id="arts" aria-labelledby="arts-h">
       <div class="col-head">
-        <span class="label">02</span>
         <h2 id="arts-h" class="sr-only">Arts</h2>
-        ${cyc(ARTS, 'Arts', '3.2/1', 'head')}
+        ${cyc(HART, 'Arts', '3.4/1', 'head')}
       </div>
       <p class="tiny">Overdag is Asiat park een tentoonstelling. Installaties, objecten, performances en workshops van makers die niet in hokjes denken. Je mag aanraken, meeplakken en meemaken.</p>
       <div class="bands arts">${artBands}</div>
+      <div class="fillstk" aria-hidden="true">${stk('art-pile', '', 'f1')}${stk('horst-green', '', 'f2')}${stk('may-script', '', 'f3')}</div>
     </div>
   </div>
 </section>
