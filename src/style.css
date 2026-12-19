@@ -72,7 +72,7 @@ body[data-bg="green"] .g-green, body[data-bg="purple"] .g-purple, body[data-bg="
 .nav-link:hover { color: var(--yellow); }
 .ticket { flex: none; display: inline-flex; align-items: center; height: 44px; padding: 0 30px; background: var(--yellow); color: #000; text-decoration: none; font: 900 17px/1 var(--font-1); letter-spacing: .1em; text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); animation: blink 3.2s steps(1) infinite; }
 .ticket:hover { background: #fff; animation: none; }
-@keyframes blink { 0%, 86%, 100% { transform: none; } 90% { transform: scale(1.08) rotate(-2deg); } 94% { transform: scale(1.04) rotate(1.5deg); } }
+@keyframes blink { 0%, 90%, 100% { transform: none; } 95% { transform: scale(1.04); } }
 .burger { display: none; height: 44px; padding: 0 16px; background: transparent; border: var(--line) solid #fff; color: #fff; cursor: pointer; font: 900 14px/1 var(--font-1); letter-spacing: .12em; }
 .burger-close { display: none; }
 
@@ -100,14 +100,14 @@ html.no-js .reveal, html.no-js .slap { opacity: 1; }
 .reveal.in { animation: wipe .7s var(--ease) backwards; }
 .slap.in { animation: slap .55s var(--ease) backwards; }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); opacity: 1; } to { clip-path: inset(0 0 0 0); } }
-@keyframes slap { 0% { opacity: 0; transform: scale(1.35) rotate(-6deg); } 100% { transform: none; } }
+@keyframes slap { 0% { opacity: 0; transform: translateY(18px); } 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
 /* ───────── stickers met een vaste plek: de plek blijft, de opmaak wisselt ───────── */
 .cyc { position: relative; display: block; aspect-ratio: var(--ar, 3/1); container-type: size; cursor: pointer; }
 .cyc .cy { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: var(--op, center); opacity: 0; pointer-events: none; }
 .cyc .cy.on { opacity: 1; }
-.cyc .cy.pop { animation: pop .3s var(--ease); }
+.cyc .cy.pop { animation: none; }
 @keyframes pop { 0% { transform: scale(1.16) rotate(-4deg); } 100% { transform: none; } }
 html:not(.js) .cyc .cy:first-child { opacity: 1; }
 .vt { display: grid; place-items: center; font: 900 74cqh/.8 var(--font-1); font-stretch: 68%; text-transform: uppercase; white-space: nowrap; }

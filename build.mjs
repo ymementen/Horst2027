@@ -105,7 +105,15 @@ const MUSICS = ['music3', 'music4', 'music2', 'music1'];
 const ARTS = ['art1', 'art3', 'art2'];
 const HART = ['art1', 'art3', 'art2'];
 const HMUSIC = ['music3', 'music4', 'music2', 'music1'];
-const cyc = (items, label, ar = '3/1', cls = '', eager = false) => `<div class="cyc ${cls}" data-cyc role="img" aria-label="${esc(label)}" style="--ar:${ar}">${items.map((it, i) => (typeof it === 'string'
+const SCENES = [
+  ['logo8', 'logo5', 'art1', 'music3', 'logo10', 'may2'],
+  ['logo2', 'logo3', 'art3', 'music1', 'logo9', 'may4'],
+  ['logo7', 'logo4', 'art2', 'music3', 'logo9', 'may3'],
+  ['logo1', 'logo6', 'art1', 'music1', 'logo10', 'may4'],
+  ['logo3', 'logo4', 'art2', 'music3', 'logo9', 'may2'],
+];
+const slot = (n) => SCENES.map((s) => s[n]);
+const cyc = (items, label, ar = '3/1', cls = '', eager = false) => `<div class="cyc ${cls}" data-cyc${cls.includes('sync') ? ' data-sync' : ''} role="img" aria-label="${esc(label)}" style="--ar:${ar}">${items.map((it, i) => (typeof it === 'string'
   ? `<img class="cy${i ? '' : ' on'}" src="img/${it}.webp" alt="" width="${SIZES[it][0]}" height="${SIZES[it][1]}"${eager || !i ? '' : ' loading="lazy"'}>`
   : `<span class="cy vt ${it.vt}${i ? '' : ' on'}" aria-hidden="true">${esc(it.t)}</span>`)).join('')}</div>`;
 
@@ -164,16 +172,16 @@ page({
 <section class="hero" data-bg="green" aria-label="Horst 2027">
   <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Everything is almost something.</h1>
   <div class="stack" id="wall-hero">
-    <div class="s s-logo slap">${cyc(['logo7', 'logo1', 'logo8', 'logo2'], 'Horst Festival', '3.3/1', '', true)}</div>
-    <div class="s s-logo2 slap" style="animation-delay:.08s">${cyc(['logo4', 'logo5', 'logo1', 'logo6', 'logo3'], 'Horst', '2.85/1', '', true)}</div>
-    <div class="s s-art slap" style="animation-delay:.16s">${cyc(['art1', 'art3', 'art2'], 'Art', '2.4/1', '', true)}</div>
-    <div class="s s-music slap" style="animation-delay:.24s">${cyc(['music3', 'music4', 'music2', 'music1'], 'Music', '3.3/1', '', true)}</div>
+    <div class="s s-logo slap">${cyc(slot(0), 'Horst Festival', '3.3/1', 'sync', true)}</div>
+    <div class="s s-logo2 slap" style="animation-delay:.08s">${cyc(slot(1), 'Horst', '2.85/1', 'sync', true)}</div>
+    <div class="s s-art slap" style="animation-delay:.16s">${cyc(slot(2), 'Art', '2.4/1', 'sync', true)}</div>
+    <div class="s s-music slap" style="animation-delay:.24s">${cyc(slot(3), 'Music', '3.3/1', 'sync', true)}</div>
     <div class="s s-every slap" style="animation-delay:.32s">${im('everything-box', 'Everything', 'eager')}</div>
     <div class="s s-almost slap" style="animation-delay:.4s">${im('is-almost', 'is almost', 'eager')}</div>
     <div class="s s-some slap" style="animation-delay:.48s">${im('something', 'Something', 'eager')}</div>
     <div class="s-row">
-      <div class="s s-six slap" style="animation-delay:.52s">${cyc(['logo9', 'logo10'], '6 tot 8', '1.5/1', '', true)}</div>
-      <div class="s s-may slap" style="animation-delay:.58s">${cyc(['may4', 'may2', 'may3'], 'mei 2027', '1.6/1', '', true)}</div>
+      <div class="s s-six slap" style="animation-delay:.52s">${cyc(slot(4), '6 tot 8', '1.5/1', 'sync', true)}</div>
+      <div class="s s-may slap" style="animation-delay:.58s">${cyc(slot(5), 'mei 2027', '1.6/1', 'sync', true)}</div>
     </div>
     <div class="s-info">
       <div class="s-left slap" style="animation-delay:.62s">

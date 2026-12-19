@@ -154,7 +154,7 @@
       wallEl.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
     });
     wallEl.addEventListener('pointerleave', () => { wallEl.style.setProperty('--px', 0); wallEl.style.setProperty('--py', 0); });
-    $$('img', wallEl).forEach((img, i) => img.style.setProperty('--k', (6 + (i % 4) * 5) + 'px'));
+    $$('img', wallEl).forEach((img, i) => img.style.setProperty('--k', (3 + (i % 4) * 2) + 'px'));
     wallEl.style.cssText += ';';
   }
 
@@ -247,21 +247,25 @@
     msg.textContent = /^\S+@\S+\.\S+$/.test(v) ? 'Vastgeplakt! (TODO: koppel een mailinglijst)' : 'Dat lijkt geen e-mailadres.';
   });
 
-  /* ── stickers met vaste plek: de opmaak wisselt constant ── */
+  /* ── stickers met vaste plek: de opmaak wisselt, rustig en afgestemd ── */
   (() => {
-    $$('[data-cyc]').forEach((box, bi) => {
+    const show = (items, from, to) => { items[from].classList.remove('on'); items[to].classList.add('on'); };
+    /* hero: alle stickers wisselen tegelijk, zodat de kleurverdeling altijd klopt */
+    const sync = $$('[data-sync]').map((box) => [...box.children]);
+    if (sync.length) {
+      let s = 0;
+      const step = () => { const n = (s + 1) % sync[0].length; sync.forEach((it) => show(it, s, n)); s = n; };
+      $$('[data-sync]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); step(); }));
+      if (!reduce) setInterval(() => { if (!document.hidden) step(); }, 2800);
+    }
+    $$('[data-cyc]:not([data-sync])').forEach((box, bi) => {
       const items = [...box.children];
       if (items.length < 2) return;
-      let i = 0, t;
-      const go = (d = 1) => {
-        items[i].classList.remove('on', 'pop');
-        i = (i + d + items.length) % items.length;
-        const n = items[i]; n.classList.add('on'); void n.offsetWidth; n.classList.add('pop');
-      };
+      let i = 0;
+      const go = () => { const n = (i + 1) % items.length; show(items, i, n); i = n; };
       box.addEventListener('click', (e) => { e.preventDefault(); go(); });
       if (reduce) return;
-      const run = () => { t = setInterval(() => { if (!document.hidden) go(); }, 1150 + (bi % 6) * 230); };
-      setTimeout(run, 300 + bi * 170);
+      setTimeout(() => setInterval(() => { if (!document.hidden) go(); }, 2600 + (bi % 4) * 400), 600 + bi * 300);
     });
   })();
 })();
