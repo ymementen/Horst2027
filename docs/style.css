@@ -475,22 +475,3 @@ a.slot:hover { background: #fff; color: #000; } a.slot:hover .sl-t { background:
 .hd-stk .cyc { width: min(560px, 62%); flex: none; }
 .hd-stk .cyc:nth-child(2) { width: min(420px, 46%); rotate: -3deg; }
 @media (max-width: 899px) { .hd-stk .cyc { width: 80%; } .hd-stk .cyc:nth-child(2) { width: 60%; } }
-
-/* ───────── hero desktop: poster-collage over de volle breedte ───────── */
-@media (min-width: 900px) {
-  .stack { --u: min(1vw, 15px); display: block; width: 100%; max-width: 1500px; height: calc(var(--u) * 142); margin: 0 auto; padding: 0; }
-  .stack .s { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); margin: 0; translate: none; rotate: var(--r, 0deg); }
-  .s-row, .s-info { display: contents; }
-  .stack .s-logo { --x: 3; --y: 3; --w: 66; --r: -3deg; --z: 2; }
-  .stack .s-logo2 { --x: 50; --y: 13; --w: 48; --r: 3deg; --z: 3; }
-  .stack .s-art { --x: 2; --y: 27; --w: 40; --r: -4deg; --z: 4; }
-  .stack .s-music { --x: 14; --y: 40; --w: 54; --r: 2deg; --z: 5; }
-  .stack .s-six { --x: 66; --y: 30; --w: 32; --r: 6deg; --z: 3; }
-  .stack .s-every { --x: 0; --y: 55; --w: 72; --r: -1.5deg; --z: 2; }
-  .stack .s-almost { --x: 50; --y: 67; --w: 46; --r: 2deg; --z: 4; }
-  .stack .s-some { --x: 3; --y: 80; --w: 66; --r: -2deg; --z: 3; }
-  .stack .s-may { --x: 66; --y: 83; --w: 32; --r: -4deg; --z: 5; margin: 0; }
-  .stack .s-left { position: absolute; left: calc(var(--u) * 3); top: calc(var(--u) * 102); width: calc(var(--u) * 34); padding: 0; }
-  .s-left .s-place { font-size: calc(var(--u) * 7); }
-  .s-left .count-big { font-size: calc(var(--u) * 17); } .s-left .s-sub { white-space: nowrap; font-size: calc(var(--u) * 4); }
-}
