@@ -135,12 +135,12 @@ const artBands = artists.map((a, i) => {
 }).join('\n');
 
 const facts = practical.map((p) => `<div class="fact"><dt class="label">${esc(p.k)}</dt><dd>${esc(p.v)}</dd></div>`).join('\n');
-const tapeText = 'HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ EVERYTHING IS ALMOST SOMETHING ★ AND MANY MORE ★ ';
+const tapeText = 'HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ EVERYTHING IS ALMOST SOMETHING ★ ';
 const tape = (cls) => `<div class="tape ${cls}"><div class="tape-in"><span>${tapeText}</span><span>${tapeText}</span><span>${tapeText}</span><span>${tapeText}</span></div></div>`;
 
 const flow = lineupWall.map((d) => `<b class="dchip display">${esc(d.day.split(' ')[0])}</b> ${esc(d.rows.flat().join(' ★ '))} ★ `).join('');
 
-const palImgs = ['everything', 'is-almost', 'something', 'and-many-more', 'logo5', 'logo6', 'logo1', 'may4', 'may2', 'may3', 'logo9', 'logo10', 'music2', 'music2', 'music1', 'art1', 'objekt', 'brodinski', 'djrum', 'dvs1', 'eris-drew'];
+const palImgs = ['everything', 'is-almost', 'something', 'logo5', 'logo6', 'logo1', 'may4', 'may2', 'may3', 'logo9', 'logo10', 'music2', 'music2', 'music1', 'art1', 'objekt', 'brodinski', 'djrum', 'dvs1', 'eris-drew'];
 const palTxt = ['MORE', 'OK', '?!', '★★★', '06–08', 'PLAK', 'HORST', 'YES'];
 const palette = palImgs.map((n) => `<button class="pal" data-img="${n}" aria-label="Plak sticker ${n}"><img src="img/${n}.webp" alt="" width="${SIZES[n][0]}" height="${SIZES[n][1]}" loading="lazy"></button>`).join('') +
   palTxt.map((t, i) => `<button class="pal txt" data-text="${t}" data-c="${COL[i % COL.length]}" aria-label="Plak tekst ${t}">${t}</button>`).join('');
@@ -185,9 +185,6 @@ page({
       <div class="s s-six slap" style="animation-delay:.52s">${cyc(slot(4), '6 tot 8', '1.5/1', 'sync', true)}</div>
       <div class="s s-may slap" style="animation-delay:.58s">${cyc(slot(5), 'mei 2027', '1.6/1', 'sync', true)}</div>
     </div>
-    <div class="s s-amp slap" style="animation-delay:.3s" aria-hidden="true">&amp;</div>
-    <div class="s s-vil slap" style="animation-delay:.6s" aria-hidden="true"><b>VILVOORDE</b><i>★★★★★</i></div>
-    <div class="s s-asiat slap" style="animation-delay:.66s" aria-hidden="true">Asiat park</div>
     <div class="s-info">
       <div class="s-left slap" style="animation-delay:.62s">
         <p class="s-sub display">2027 · do vr za</p>
@@ -197,7 +194,6 @@ page({
         </div>
         <p class="s-place display">Vilvoorde <span>Asiat park</span></p>
       </div>
-      <div class="s s-more slap" style="animation-delay:.68s">${im('and-many-more', 'and many more', 'eager')}</div>
     </div>
   </div>
 </section>
