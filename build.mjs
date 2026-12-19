@@ -42,7 +42,7 @@ const header = (current) => {
 const footer = () => `
 <footer class="foot">
   <div class="wrap">
-    <img class="foot-logo" src="img/horst-trio.webp" alt="" width="465" height="531" loading="lazy">
+    <img class="foot-logo" src="img/logo3.webp" alt="" width="1600" height="720" loading="lazy">
     <div>
       <p class="foot-big display">${esc(site.dates)}<br>${esc(site.place)}</p>
       <p class="foot-links"><a href="index.html#music">Music</a><a href="index.html#arts">Arts</a><a href="timetable.html">Timetable</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="index.html#practical">Practical</a></p>
@@ -82,9 +82,6 @@ const SIZES = {
   'art1': [1600, 619], 'art2': [1600, 571], 'art3': [1600, 835], 'logo1': [1600, 436], 'logo2': [1600, 580], 'logo3': [1600, 720], 'logo4': [1600, 542], 'logo5': [1600, 533], 'logo6': [1600, 538], 'logo7': [1600, 477], 'logo8': [1600, 441], 'logo9': [1600, 937], 'logo10': [1600, 1641], 'may1': [1600, 406], 'may2': [1600, 729], 'may3': [1600, 866], 'may4': [1600, 994], 'music1': [1600, 457], 'music2': [1600, 663], 'music3': [1600, 364],
   something: [1400, 502], 'is-almost': [1400, 472], 'and-many-more': [1400, 1297], objekt: [1400, 590],
   everything: [1428, 447], 'everything-box': [1428, 447], brodinski: [1400, 285], djrum: [1400, 527], dvs1: [1400, 583], 'eris-drew': [1400, 969],
-  'horst-yellow': [711, 210], 'horst-blue': [711, 211],
-  'may-pile': [561, 619], 'may-red': [447, 113], 'horst-oval': [572, 167], 'horst-green': [555, 201], 'six-burst': [385, 393], 'six-yellow': [385, 184],
-  'six-dots': [381, 211], 'music-bar': [567, 124], 'may-purple': [463, 210], 'may-script': [560, 264], 'music-orange': [517, 186], 'music-lime': [540, 195], 'music-pile': [566, 351], 'music-blue': [538, 154], 'art-pile': [575, 501], 'art-big': [539, 208],
 };
 const im = (name, alt, loading = 'lazy') => `<img src="img/${name}.webp" alt="${esc(alt)}" width="${SIZES[name][0]}" height="${SIZES[name][1]}" loading="${loading}">`;
 
@@ -102,12 +99,12 @@ const bandBg = { objekt: 'cyan', brodinski: 'yellow', 'eris-drew': 'lime', djrum
 
 // Stickers met een vaste plek: de plek blijft, de opmaak wisselt constant.
 const LOGOS = ['logo4', 'logo5', 'logo6', 'logo3'];
-const SIXES = ['logo9', 'logo10', 'six-dots'];
+const SIXES = ['logo9', 'logo10', 'logo9'];
 const MAYS = ['may4', 'may2', 'may3'];
 const MUSICS = ['music3', 'music2', 'music1'];
 const ARTS = ['art1', 'art3', 'art2'];
-const HART = ['art-big', { vt: 'va', t: 'ART' }, { vt: 'vb', t: 'ART' }];
-const HMUSIC = [{ vt: 'vc', t: 'MUSIC' }, 'music-lime', 'music-orange', 'music-blue'];
+const HART = ['art1', { vt: 'va', t: 'ART' }, { vt: 'vb', t: 'ART' }];
+const HMUSIC = [{ vt: 'vc', t: 'MUSIC' }, 'music2', 'music2', 'music1'];
 const cyc = (items, label, ar = '3/1', cls = '', eager = false) => `<div class="cyc ${cls}" data-cyc role="img" aria-label="${esc(label)}" style="--ar:${ar}">${items.map((it, i) => (typeof it === 'string'
   ? `<img class="cy${i ? '' : ' on'}" src="img/${it}.webp" alt="" width="${SIZES[it][0]}" height="${SIZES[it][1]}"${eager || !i ? '' : ' loading="lazy"'}>`
   : `<span class="cy vt ${it.vt}${i ? '' : ' on'}" aria-hidden="true">${esc(it.t)}</span>`)).join('')}</div>`;
@@ -133,7 +130,7 @@ const tape = (cls) => `<div class="tape ${cls}"><div class="tape-in"><span>${tap
 
 const flow = lineupWall.map((d) => `<b class="dchip display">${esc(d.day.split(' ')[0])}</b> ${esc(d.rows.flat().join(' ★ '))} ★ `).join('');
 
-const palImgs = ['everything', 'is-almost', 'something', 'and-many-more', 'horst-blue', 'horst-green', 'horst-oval', 'may-red', 'may-purple', 'may-script', 'six-dots', 'six-burst', 'music-lime', 'music-orange', 'music-blue', 'art-big', 'objekt', 'brodinski', 'djrum', 'dvs1', 'eris-drew'];
+const palImgs = ['everything', 'is-almost', 'something', 'and-many-more', 'logo5', 'logo6', 'logo1', 'may4', 'may2', 'may3', 'logo9', 'logo10', 'music2', 'music2', 'music1', 'art1', 'objekt', 'brodinski', 'djrum', 'dvs1', 'eris-drew'];
 const palTxt = ['MORE', 'OK', '?!', '★★★', '06–08', 'PLAK', 'HORST', 'YES'];
 const palette = palImgs.map((n) => `<button class="pal" data-img="${n}" aria-label="Plak sticker ${n}"><img src="img/${n}.webp" alt="" width="${SIZES[n][0]}" height="${SIZES[n][1]}" loading="lazy"></button>`).join('') +
   palTxt.map((t, i) => `<button class="pal txt" data-text="${t}" data-c="${COL[i % COL.length]}" aria-label="Plak tekst ${t}">${t}</button>`).join('');
@@ -224,7 +221,7 @@ page({
       </div>
       <p class="tiny">Overdag is Asiat park een tentoonstelling. Installaties, objecten, performances en workshops van makers die niet in hokjes denken. Je mag aanraken, meeplakken en meemaken.</p>
       <div class="bands arts">${artBands}</div>
-      <div class="fillstk" aria-hidden="true">${stk('art-pile', '', 'f1')}${stk('horst-green', '', 'f2')}${stk('may-script', '', 'f3')}</div>
+      <div class="fillstk" aria-hidden="true">${stk('art3', '', 'f1')}${stk('logo6', '', 'f2')}${stk('may3', '', 'f3')}</div>
     </div>
   </div>
 </section>
@@ -347,7 +344,7 @@ page({
     </div>
     ${days.map((d, i) => `
     <section class="day" id="day-${d.key}" role="tabpanel" aria-labelledby="tab-${d.key}" data-bg="${d.bg}" ${i ? 'hidden' : ''}>
-      <div class="day-top"><h2 class="day-h display">${esc(d.long)}</h2><span class="stk day-stk" aria-hidden="true">${im(d.key === 'do' ? 'six-burst' : d.key === 'vr' ? 'six-yellow' : 'six-dots', '')}</span></div>
+      <div class="day-top"><h2 class="day-h display">${esc(d.long)}</h2><span class="stk day-stk" aria-hidden="true">${im(d.key === 'do' ? 'logo10' : d.key === 'vr' ? 'logo9' : 'logo9', '')}</span></div>
       <div class="slots">${d.slots.map(slotHtml).join('')}</div>
     </section>`).join('')}
   </div>
@@ -385,7 +382,7 @@ page({
           <p>We communiceren met stickers: snel, luid en makkelijk door te geven. Daarom plakt deze site vol.</p>
         </div>
         <div class="paper reveal"><h2 class="label" style="margin-bottom:10px">Organisatie</h2><p>TODO: organisatie, partners en contact invullen.</p></div>
-        <div class="stk-row" aria-hidden="true">${stk('may-pile', '', 'a')}${stk('horst-oval', '', 'b')}</div>
+        <div class="stk-row" aria-hidden="true">${stk('may4', '', 'a')}${stk('logo1', '', 'b')}</div>
       </div>
       <div class="posters">
         <img class="poster slap" style="--r:-4deg" src="img/poster-green.webp" alt="Affiche in groen" width="436" height="612" loading="lazy">
