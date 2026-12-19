@@ -83,7 +83,7 @@ const SIZES = {
   everything: [1428, 447], 'everything-box': [1428, 447], brodinski: [1400, 285], djrum: [1400, 527], dvs1: [1400, 583], 'eris-drew': [1400, 969],
   'horst-yellow': [711, 210], 'horst-blue': [711, 211],
   'may-pile': [561, 619], 'may-red': [447, 113], 'horst-oval': [572, 167], 'horst-green': [555, 201], 'six-burst': [385, 393], 'six-yellow': [385, 184],
-  'six-dots': [381, 211], 'may-purple': [463, 210], 'may-script': [560, 264], 'music-orange': [517, 186], 'music-lime': [540, 195], 'music-pile': [566, 351], 'music-blue': [538, 154], 'art-pile': [575, 501], 'art-big': [539, 208],
+  'six-dots': [381, 211], 'music-bar': [567, 124], 'may-purple': [463, 210], 'may-script': [560, 264], 'music-orange': [517, 186], 'music-lime': [540, 195], 'music-pile': [566, 351], 'music-blue': [538, 154], 'art-pile': [575, 501], 'art-big': [539, 208],
 };
 const im = (name, alt, loading = 'lazy') => `<img src="img/${name}.webp" alt="${esc(alt)}" width="${SIZES[name][0]}" height="${SIZES[name][1]}" loading="${loading}">`;
 
@@ -165,24 +165,29 @@ page({
   body: `
 <section class="hero" data-bg="green" aria-label="Horst 2027">
   <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Everything is almost something.</h1>
-  <div class="collage" id="wall-hero">
-    <div class="p p-logo slap">${cyc(LOGOS, 'Horst Festival', '3.3/1', '', true)}</div>
-    <div class="p p-art slap" style="animation-delay:.1s">${cyc(HART, 'Art', '2.6/1', '', true)}</div>
-    <span class="p p-amp slap" style="animation-delay:.18s" aria-hidden="true">&amp;</span>
-    <div class="p p-music slap" style="animation-delay:.22s">${cyc(HMUSIC, 'Music', '4/1', '', true)}</div>
-    <div class="p p-every slap" style="animation-delay:.3s">${im('everything-box', 'Everything', 'eager')}</div>
-    <div class="p p-almost slap" style="animation-delay:.38s">${im('is-almost', 'is almost', 'eager')}</div>
-    <div class="p p-some slap" style="animation-delay:.46s">${im('something', 'Something', 'eager')}</div>
-    <div class="p p-six slap" style="animation-delay:.52s">${cyc(SIXES, '6 tot 8', '1.5/1', '', true)}</div>
-    <div class="p p-may slap" style="animation-delay:.58s">${cyc(MAYS, 'mei', '2.2/1', '', true)}</div>
-    <p class="p p-sub display slap" style="animation-delay:.62s">2027 <span>do · vr · za</span></p>
-    <div class="p p-more slap" style="animation-delay:.66s">${im('and-many-more', 'and many more', 'eager')}</div>
-    <div class="p p-count slap" style="animation-delay:.7s" aria-label="Aftellen naar Horst 2027">
-      <span class="label">nog</span>
-      <span class="count-big display" id="cd-d">000</span>
-      <span class="count-sub"><b>DAGEN</b><span id="cd-t">00:00:00</span></span>
+  <div class="stack" id="wall-hero">
+    <div class="s s-logo slap">${cyc(['horst-oval', 'horst-blue'], 'Horst Festival', '3.4/1', '', true)}</div>
+    <div class="s s-logo2 slap" style="animation-delay:.08s">${cyc(['horst-green', 'horst-yellow'], 'Horst', '2.76/1', '', true)}</div>
+    <div class="s s-art slap" style="animation-delay:.16s">${cyc(HART.concat(['art-pile']), 'Art', '2.6/1', '', true)}</div>
+    <div class="s s-music slap" style="animation-delay:.24s">${cyc(['music-bar', 'music-lime', 'music-orange', 'music-blue'], 'Music', '2.9/1', '', true)}<span class="amp" aria-hidden="true">&amp;</span></div>
+    <div class="s s-every slap" style="animation-delay:.32s">${im('everything-box', 'Everything', 'eager')}</div>
+    <div class="s s-almost slap" style="animation-delay:.4s">${im('is-almost', 'is almost', 'eager')}</div>
+    <div class="s s-some slap" style="animation-delay:.48s">${im('something', 'Something', 'eager')}</div>
+    <div class="s-row">
+      <div class="s s-six slap" style="animation-delay:.52s">${cyc(SIXES, '6 tot 8', '1.5/1', '', true)}</div>
+      <div class="s s-may slap" style="animation-delay:.58s">${cyc(MAYS, 'mei', '2.2/1', '', true)}</div>
     </div>
-    <p class="p p-place display slap" style="animation-delay:.74s">Vilvoorde <span>Asiat park</span></p>
+    <div class="s-info">
+      <div class="s-left slap" style="animation-delay:.62s">
+        <p class="s-sub display">2027 · do vr za</p>
+        <div class="count" aria-label="Aftellen naar Horst 2027">
+          <span class="count-big display" id="cd-d">000</span>
+          <span class="count-sub"><b>DAGEN</b><span id="cd-t">00:00:00</span></span>
+        </div>
+        <p class="s-place display">Vilvoorde <span>Asiat park</span></p>
+      </div>
+      <div class="s s-more slap" style="animation-delay:.68s">${im('and-many-more', 'and many more', 'eager')}</div>
+    </div>
   </div>
 </section>
 
