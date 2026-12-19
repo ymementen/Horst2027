@@ -1,3 +1,7 @@
+/* altijd bovenaan beginnen, behalve bij een #anker */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) window.scrollTo(0, 0);
+window.addEventListener('pageshow', (e) => { if (e.persisted && !location.hash) window.scrollTo(0, 0); });
 (() => {
   const doc = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

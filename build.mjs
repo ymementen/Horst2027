@@ -64,6 +64,7 @@ function page({ file, title, bg = 'green', current = '', body, desc }) {
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>if("scrollRestoration"in history)history.scrollRestoration="manual";if(!location.hash)scrollTo(0,0)</script>
 <link rel="stylesheet" href="style.css?v=${BUILD}">
 <script>document.documentElement.className='js'</script>
 <script src="main.js?v=${BUILD}" defer></script>
