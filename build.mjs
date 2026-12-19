@@ -25,7 +25,7 @@ const header = (current) => {
   return `
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Horst Festival, home">${cyc(['logo4', 'logo5', 'logo6', 'logo7'], 'Horst Festival', '3.4/1', 'hdr', true)}</a>
+  <a class="logo" href="index.html" aria-label="Horst Festival, home">${cyc(['logo4', 'logo1', 'logo5', 'logo6', 'logo7'], 'Horst Festival', '3.4/1', 'hdr', true)}</a>
   <nav id="nav" class="nav" aria-label="Hoofdmenu">
     <ul>
       ${link('index.html#arts', 'arts', 'arts', 'yellow')}
@@ -164,8 +164,8 @@ page({
 <section class="hero" data-bg="green" aria-label="Horst 2027">
   <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Everything is almost something.</h1>
   <div class="stack" id="wall-hero">
-    <div class="s s-logo slap">${cyc(['logo7', 'logo8', 'logo2'], 'Horst Festival', '3.3/1', '', true)}</div>
-    <div class="s s-logo2 slap" style="animation-delay:.08s">${cyc(['logo4', 'logo5', 'logo6', 'logo3'], 'Horst', '2.85/1', '', true)}</div>
+    <div class="s s-logo slap">${cyc(['logo7', 'logo1', 'logo8', 'logo2'], 'Horst Festival', '3.3/1', '', true)}</div>
+    <div class="s s-logo2 slap" style="animation-delay:.08s">${cyc(['logo4', 'logo5', 'logo1', 'logo6', 'logo3'], 'Horst', '2.85/1', '', true)}</div>
     <div class="s s-art slap" style="animation-delay:.16s">${cyc(['art1', 'art3', 'art2'], 'Art', '2.4/1', '', true)}</div>
     <div class="s s-music slap" style="animation-delay:.24s">${cyc(['music3', 'music2', 'music1'], 'Music', '3.3/1', '', true)}</div>
     <div class="s s-every slap" style="animation-delay:.32s">${im('everything-box', 'Everything', 'eager')}</div>
