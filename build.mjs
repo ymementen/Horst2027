@@ -103,8 +103,8 @@ const SIXES = ['logo9', 'logo10', 'logo9'];
 const MAYS = ['may4', 'may2', 'may3'];
 const MUSICS = ['music3', 'music4', 'music2', 'music1'];
 const ARTS = ['art1', 'art3', 'art2'];
-const HART = ['art1', { vt: 'va', t: 'ART' }, { vt: 'vb', t: 'ART' }];
-const HMUSIC = [{ vt: 'vc', t: 'MUSIC' }, 'music2', 'music2', 'music1'];
+const HART = ['art1', 'art3', 'art2'];
+const HMUSIC = ['music3', 'music4', 'music2', 'music1'];
 const cyc = (items, label, ar = '3/1', cls = '', eager = false) => `<div class="cyc ${cls}" data-cyc role="img" aria-label="${esc(label)}" style="--ar:${ar}">${items.map((it, i) => (typeof it === 'string'
   ? `<img class="cy${i ? '' : ' on'}" src="img/${it}.webp" alt="" width="${SIZES[it][0]}" height="${SIZES[it][1]}"${eager || !i ? '' : ' loading="lazy"'}>`
   : `<span class="cy vt ${it.vt}${i ? '' : ' on'}" aria-hidden="true">${esc(it.t)}</span>`)).join('')}</div>`;
@@ -281,6 +281,7 @@ pagedDjs.forEach((d, i) => {
     body: `
 <article data-bg="${d.bg}">
   ${pageBar(d.name, bg)}
+  <div class="wrap hd-stk">${cyc(MUSICS, 'Music', '3.3/1', '')}</div>
   <div class="wrap detail">
     <p class="crumb"><a class="btn light" href="index.html#music">← line-up</a></p>
     <div class="detail-grid">
@@ -309,6 +310,7 @@ page({
   body: `
 <article data-bg="${art.bg}">
   ${pageBar(art.name, 'yellow')}
+  <div class="wrap hd-stk">${cyc(ARTS, 'Art', '2.4/1', '')}</div>
   <div class="wrap detail">
     <p class="crumb"><a class="btn light" href="index.html#arts">← arts</a></p>
     <div class="detail-grid">
@@ -337,6 +339,7 @@ page({
   body: `
 <section>
   ${pageBar('TIMETABLE', 'lime')}
+  <div class="wrap hd-stk">${cyc(MUSICS, 'Music', '3.3/1', '')}${cyc(ARTS, 'Art', '2.4/1', '')}</div>
   <div class="wrap detail">
     <p class="crumb"><a class="btn light" href="index.html">← home</a> <span class="label" style="margin-left:12px">Voorlopig. TODO: echte uren invullen.</span></p>
     <div class="tabs" role="tablist" aria-label="Dag">
@@ -372,6 +375,7 @@ page({
   body: `
 <section data-bg="purple">
   ${pageBar('ABOUT', 'magenta')}
+  <div class="wrap hd-stk">${cyc(ARTS, 'Art', '2.4/1', '')}${cyc(MUSICS, 'Music', '3.3/1', '')}</div>
   <div class="wrap detail">
     <p class="crumb"><a class="btn light" href="index.html">← home</a></p>
     <div class="detail-grid">

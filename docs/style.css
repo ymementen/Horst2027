@@ -470,3 +470,8 @@ a.slot:hover { background: #fff; color: #000; } a.slot:hover .sl-t { background:
   body.menu-open .top .logo { display: block; margin-right: auto; }
 }
 @media (max-width: 899px) { .hero { margin-top: calc(var(--bar) * -1); padding-top: var(--bar); } }
+
+.hd-stk { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(8px, 2vw, 24px); padding-top: clamp(10px, 1.6vw, 22px); }
+.hd-stk .cyc { width: min(560px, 62%); flex: none; }
+.hd-stk .cyc:nth-child(2) { width: min(420px, 46%); rotate: -3deg; }
+@media (max-width: 899px) { .hd-stk .cyc { width: 80%; } .hd-stk .cyc:nth-child(2) { width: 60%; } }
