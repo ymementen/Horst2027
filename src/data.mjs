@@ -141,7 +141,7 @@ export const stats = [
   { n: 3, l: 'dagen', c: 'yellow' }, { n: 4, l: 'stages', c: 'cyan' }, { n: 40, l: 'acts', c: 'magenta', plus: true },
   { n: 12, l: 'makers', c: 'lime' }, { n: 1, l: 'park', c: 'orange' },
 ];
-export const swapWords = ['something', 'a party', 'an object', 'a sticker', 'art', 'a sound', 'you', 'something'];
+export const swapWords = ['something', 'a party', 'an object', 'a sticker', 'a sound', 'a bassline', 'a collage', 'a riot', 'a secret', 'a dance', 'a sculpture', 'a poster', 'a rave', 'a feeling', 'a mess', 'a loop', 'a friend', 'a beat', 'noise', 'art', 'you', 'something'];
 // Volledige line-up-wand. Alle niet-echte namen zijn grappige plaatshouders.
 export const lineupWall = [
   { day: 'DO 6 MEI', bg: 'yellow', rows: [['ERIS DREW', 'DJ RUM'], ['NOOR KALEIDO'], ['TANTE TURBO', 'ZWART GAT'], ['KLEIN VERZET'], ['HALLO HALLO', 'MOTORIK MARIE'], ['BETON & BLOEM']] },

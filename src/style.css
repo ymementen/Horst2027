@@ -159,7 +159,7 @@ html:not(.js) .cyc .cy:first-child { opacity: 1; }
 .theme-in { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 8fr 4fr; gap: clamp(14px, 3vw, 44px); align-items: center; }
 .theme-title { font-size: clamp(46px, 8.4vw, 130px); }
 .theme-title i { font-style: normal; -webkit-text-stroke: 2px #000; color: transparent; }
-.swap { display: inline-block; background: #000; color: var(--yellow); padding: 0 .12em; min-width: 3ch; animation: swapin .5s var(--ease) both; }
+.swap { display: inline-block; background: #000; color: var(--yellow); padding: 0 .12em; min-width: 3ch; animation: swapin .22s var(--ease) both; }
 @keyframes swapin { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .swap.out { animation: swapout .25s var(--ease) both; } @keyframes swapout { to { clip-path: inset(0 0 0 100%); } }
 .theme-text, .tiny { font: 600 15px/1.4 var(--font-2); max-width: 36em; margin: 0; }
@@ -414,7 +414,7 @@ a.slot:hover { background: #fff; color: #000; } a.slot:hover .sl-t { background:
 
 /* ───────── v3: zwart, groter, minder achtergrond ───────── */
 .hero { background: #000; color: #fff; padding-bottom: 0; }
-.stack { --u: min(1.06vw, 15px); padding-top: calc(var(--u) * 2); }
+.stack { --u: min(.74vw, 10px); padding-top: calc(var(--u) * 2); }
 .s { filter: none; }
 .s-logo { --w: 100; --mt: 0; } .s-logo2 { --w: 94; --dx: 7; --mt: -13; } .s-art { --w: 76; --dx: -16; --mt: -11; }
 .s-music { --w: 90; --dx: 8; --mt: -10; } .s-every { --w: 104; --mt: -9; } .s-almost { --w: 92; --mt: -10; } .s-some { --w: 102; --mt: -11; }
@@ -453,3 +453,9 @@ a.slot:hover { background: #fff; color: #000; } a.slot:hover .sl-t { background:
 .fillstk .f1 { width: 56%; } .fillstk .f2 { width: 44%; } .fillstk .f3 { width: 40%; }
 
 .fillstk { align-items: flex-start; }
+
+/* thema-titel: het wisselwoord staat vast op een eigen regel */
+.theme-title { display: grid; justify-items: start; }
+.swap { display: block; width: fit-content; max-width: 100%; white-space: nowrap; line-height: 1.02; margin-top: .04em; }
+.swap.out { animation-duration: .12s; }
+@keyframes swapin { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

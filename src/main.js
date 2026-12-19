@@ -165,8 +165,8 @@
     let i = 0;
     setInterval(() => {
       swap.classList.add('out');
-      setTimeout(() => { i = (i + 1) % words.length; swap.textContent = words[i]; swap.classList.remove('out'); swap.style.animation = 'none'; void swap.offsetWidth; swap.style.animation = ''; }, 260);
-    }, 2200);
+      setTimeout(() => { i = (i + 1) % words.length; swap.textContent = words[i]; swap.classList.remove('out'); swap.style.animation = 'none'; void swap.offsetWidth; swap.style.animation = ''; }, 120);
+    }, 850);
   }
 
   /* Tellers */

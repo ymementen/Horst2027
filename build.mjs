@@ -193,7 +193,7 @@ page({
 
 <section class="theme" data-bg="green" aria-labelledby="theme-h">
   <div class="theme-in">
-    <h2 id="theme-h" class="theme-title display">Everything is <i>almost</i> <span class="swap" data-words='${esc(JSON.stringify(swapWords))}'>something</span></h2>
+    <h2 id="theme-h" class="theme-title display"><span>Everything is</span> <i>almost</i> <span class="swap" data-words='${esc(JSON.stringify(swapWords))}'>something</span></h2>
     <p class="theme-text">${esc(site.theme.replace('Everything is almost something. ', ''))}</p>
   </div>
 </section>
