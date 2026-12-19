@@ -25,7 +25,7 @@ const header = (current) => {
   return `
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Horst Festival, home">${cyc(['horst-yellow', 'horst-blue', 'horst-green', 'horst-oval'], 'Horst Festival', '3.4/1', 'hdr', true)}</a>
+  <a class="logo" href="index.html" aria-label="Horst Festival, home">${cyc(['logo4', 'logo5', 'logo6', 'logo7'], 'Horst Festival', '3.4/1', 'hdr', true)}</a>
   <nav id="nav" class="nav" aria-label="Hoofdmenu">
     <ul>
       ${link('index.html#arts', 'arts', 'arts', 'yellow')}
@@ -79,6 +79,7 @@ ${footer()}
 }
 
 const SIZES = {
+  'art1': [1600, 619], 'art2': [1600, 571], 'art3': [1600, 835], 'logo1': [1600, 436], 'logo2': [1600, 580], 'logo3': [1600, 720], 'logo4': [1600, 542], 'logo5': [1600, 533], 'logo6': [1600, 538], 'logo7': [1600, 477], 'logo8': [1600, 441], 'logo9': [1600, 937], 'logo10': [1600, 1641], 'may1': [1600, 406], 'may2': [1600, 729], 'may3': [1600, 866], 'may4': [1600, 994], 'music1': [1600, 457], 'music2': [1600, 663], 'music3': [1600, 364],
   something: [1400, 502], 'is-almost': [1400, 472], 'and-many-more': [1400, 1297], objekt: [1400, 590],
   everything: [1428, 447], 'everything-box': [1428, 447], brodinski: [1400, 285], djrum: [1400, 527], dvs1: [1400, 583], 'eris-drew': [1400, 969],
   'horst-yellow': [711, 210], 'horst-blue': [711, 211],
@@ -100,11 +101,11 @@ const pageBar = (title, fill, tag = 'h1') => `
 const bandBg = { objekt: 'cyan', brodinski: 'yellow', 'eris-drew': 'lime', djrum: 'magenta', dvs1: 'orange' };
 
 // Stickers met een vaste plek: de plek blijft, de opmaak wisselt constant.
-const LOGOS = ['horst-blue', 'horst-green', 'horst-oval', 'horst-yellow'];
-const SIXES = ['six-dots', 'six-burst', 'six-yellow'];
-const MAYS = ['may-red', 'may-purple', 'may-script'];
-const MUSICS = ['music-lime', 'music-orange', 'music-blue', 'music-pile'];
-const ARTS = ['art-big', 'art-pile', { vt: 'va', t: 'ARTS' }, { vt: 'vb', t: 'ART' }];
+const LOGOS = ['logo4', 'logo5', 'logo6', 'logo3'];
+const SIXES = ['logo9', 'logo10', 'six-dots'];
+const MAYS = ['may4', 'may2', 'may3'];
+const MUSICS = ['music3', 'music2', 'music1'];
+const ARTS = ['art1', 'art3', 'art2'];
 const HART = ['art-big', { vt: 'va', t: 'ART' }, { vt: 'vb', t: 'ART' }];
 const HMUSIC = [{ vt: 'vc', t: 'MUSIC' }, 'music-lime', 'music-orange', 'music-blue'];
 const cyc = (items, label, ar = '3/1', cls = '', eager = false) => `<div class="cyc ${cls}" data-cyc role="img" aria-label="${esc(label)}" style="--ar:${ar}">${items.map((it, i) => (typeof it === 'string'
@@ -166,16 +167,16 @@ page({
 <section class="hero" data-bg="green" aria-label="Horst 2027">
   <h1 class="sr-only">Horst Arts &amp; Music Festival, 6 tot 8 mei 2027, Asiat park Vilvoorde. Everything is almost something.</h1>
   <div class="stack" id="wall-hero">
-    <div class="s s-logo slap">${cyc(['horst-oval', 'horst-blue'], 'Horst Festival', '3.4/1', '', true)}</div>
-    <div class="s s-logo2 slap" style="animation-delay:.08s">${cyc(['horst-green', 'horst-yellow'], 'Horst', '2.76/1', '', true)}</div>
-    <div class="s s-art slap" style="animation-delay:.16s">${cyc(HART.concat(['art-pile']), 'Art', '2.6/1', '', true)}</div>
-    <div class="s s-music slap" style="animation-delay:.24s">${cyc(['music-bar', 'music-lime', 'music-orange', 'music-blue'], 'Music', '2.9/1', '', true)}<span class="amp" aria-hidden="true">&amp;</span></div>
+    <div class="s s-logo slap">${cyc(['logo7', 'logo8', 'logo2'], 'Horst Festival', '3.3/1', '', true)}</div>
+    <div class="s s-logo2 slap" style="animation-delay:.08s">${cyc(['logo4', 'logo5', 'logo6', 'logo3'], 'Horst', '2.85/1', '', true)}</div>
+    <div class="s s-art slap" style="animation-delay:.16s">${cyc(['art1', 'art3', 'art2'], 'Art', '2.4/1', '', true)}</div>
+    <div class="s s-music slap" style="animation-delay:.24s">${cyc(['music3', 'music2', 'music1'], 'Music', '3.3/1', '', true)}</div>
     <div class="s s-every slap" style="animation-delay:.32s">${im('everything-box', 'Everything', 'eager')}</div>
     <div class="s s-almost slap" style="animation-delay:.4s">${im('is-almost', 'is almost', 'eager')}</div>
     <div class="s s-some slap" style="animation-delay:.48s">${im('something', 'Something', 'eager')}</div>
     <div class="s-row">
-      <div class="s s-six slap" style="animation-delay:.52s">${cyc(SIXES, '6 tot 8', '1.5/1', '', true)}</div>
-      <div class="s s-may slap" style="animation-delay:.58s">${cyc(MAYS, 'mei', '2.2/1', '', true)}</div>
+      <div class="s s-six slap" style="animation-delay:.52s">${cyc(['logo9', 'logo10'], '6 tot 8', '1.5/1', '', true)}</div>
+      <div class="s s-may slap" style="animation-delay:.58s">${cyc(['may4', 'may2', 'may3'], 'mei 2027', '1.6/1', '', true)}</div>
     </div>
     <div class="s-info">
       <div class="s-left slap" style="animation-delay:.62s">

@@ -411,6 +411,25 @@ a.slot:hover { background: #fff; color: #000; } a.slot:hover .sl-t { background:
 .posters { max-width: 1100px; margin-inline: auto; }
 .nextlink img { height: clamp(70px, 11vw, 180px); }
 
+
+/* ───────── v3: zwart, groter, minder achtergrond ───────── */
+.hero { background: #000; color: #fff; padding-bottom: 0; }
+.stack { --u: min(1.06vw, 15px); padding-top: calc(var(--u) * 2); }
+.s { filter: none; }
+.s-logo { --w: 100; --mt: 0; } .s-logo2 { --w: 94; --dx: 7; --mt: -13; } .s-art { --w: 76; --dx: -16; --mt: -11; }
+.s-music { --w: 90; --dx: 8; --mt: -10; } .s-every { --w: 104; --mt: -9; } .s-almost { --w: 92; --mt: -10; } .s-some { --w: 102; --mt: -11; }
+.amp { display: none; }
+.s-six { --w: 46; } .s-may { --w: 58; margin-left: calc(var(--u) * -8); }
+.s-row { margin-top: calc(var(--u) * -6); }
+.hero .count-sub b { background: var(--yellow); color: #000; }
+.hero .s-place span { -webkit-text-stroke: 3px #fff; }
+.hero .s-sub, .hero .count-big { color: #fff; }
+.prog { background: #000; color: #fff; }
+.prog .bands > .band:nth-child(odd) { background: #181818; }
+.prog .dchip { background: var(--yellow); color: #000; }
+.prog .tiny a, .prog .lw-note { color: #fff; }
+@media (max-width: 899px) { .stack { --u: 1.1vw; } }
+
 /* ───────── mobiel (staat onderaan zodat het basisregels overschrijft) ───────── */
 @media (max-width: 899px) {
   .prog-grid, .pr-grid { grid-template-columns: minmax(0, 1fr); }
