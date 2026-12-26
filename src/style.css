@@ -482,7 +482,8 @@ a.slot:hover { background: #fff; color: #000; } a.slot:hover .sl-t { background:
 .hero .s-place span { -webkit-text-stroke: 0; }
 .hero .count-sub b { background: #000; color: var(--yellow); }
 .hero .count-sub { color: #000; }
-.sec-title, .day-h { -webkit-text-stroke: .06em var(--yellow); paint-order: stroke fill; text-shadow: .04em .04em 0 #000; }
+.sec-title { color: transparent; -webkit-text-stroke: clamp(2px,.035em,5px) #000; paint-order: normal; text-shadow: none; }
+.day-h { color: #000; -webkit-text-stroke: 0; text-shadow: none; }
 .tape span { color: #000; letter-spacing: .02em; }
 .tapes { background: var(--yellow); }
 .wr-div { padding: clamp(10px, 2vw, 26px) 0; overflow: hidden; }
