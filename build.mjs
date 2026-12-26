@@ -137,7 +137,22 @@ const artBands = artists.map((a, i) => {
 }).join('\n');
 
 const facts = practical.map((p) => `<div class="fact"><dt class="label">${esc(p.k)}</dt><dd>${esc(p.v)}</dd></div>`).join('\n');
-const tapeText = 'HORST ARTS &amp; MUSIC ★ 06–08.05.2027 ★ VILVOORDE ★ ASIAT PARK ★ EVERYTHING IS ALMOST SOMETHING ★ ';
+const WR = {
+  green:  { bg: 'g', l: ['art3', 'logo6'], r: ['logo7', 'music2'] },
+  red:    { bg: 'r', l: ['art1', 'logo4'], r: ['logo3', 'music2'] },
+  purple: { bg: 'p', l: ['art2', 'logo2'], r: ['logo5', 'music1'] },
+  white:  { bg: 'w', l: [], r: [] },
+  black:  { bg: 'k', l: ['art1', 'logo4'], r: ['logo4', 'music4'] },
+};
+const wrist = (v, word) => {
+  const c = WR[v];
+  const w = `<b class="wt">${esc(word)}</b>`;
+  const st = '<i class="ws">★</i>';
+  const L = c.l.length ? `${im(c.l[0], '')}${w}${st}${im(c.l[1], '')}` : `${st}${w}${st}`;
+  const R = c.r.length ? `${im(c.r[0], '')}${st}${w}${im(c.r[1], '')}` : `${st}${w}${st}`;
+  return `<div class="wrist wr-${c.bg}" aria-hidden="true"><div class="wh">${L}</div><div class="buckle">${im('logo1', '')}</div><div class="wh wh2">${R}</div></div>`;
+};
+const tapeText = '☆ ☆ ☆ ☆ ☆ 6 - 8 MAY 2027 ☆ ☆ ☆ ☆ ☆ HORST ARTS &amp; MUSIC ★ VILVOORDE ★ ASIAT PARK ★ TICKETS VIA HORSTARTSANDMUSIC.COM ★ EVERYTHING IS ALMOST SOMETHING ★ ';
 const tape = (cls) => `<div class="tape ${cls}"><div class="tape-in"><span>${tapeText}</span><span>${tapeText}</span><span>${tapeText}</span><span>${tapeText}</span></div></div>`;
 
 const flow = lineupWall.map((d) => `<b class="dchip display">${esc(d.day.split(' ')[0])}</b> ${esc(d.rows.flat().join(' ★ '))} ★ `).join('');
@@ -160,7 +175,9 @@ const map = `
   <g class="zone" data-zone="poort" tabindex="0"><rect x="62" y="305" width="115" height="72" transform="rotate(-8 120 340)"/><text x="118" y="347" transform="rotate(-8 120 340)">POORT</text></g>
 </svg>`;
 
+const TW = { Day: 'green', Weekend: 'black', Camping: 'white' };
 const tierHtml = tiers.map((t) => `
+  ${wrist(TW[t.name] || 'green', t.name)}
   <div class="tier${t.hot ? ' hot' : ''}">
     <h4 class="display">${esc(t.name)}</h4>
     <p class="price display">${esc(t.price)}</p>
@@ -209,6 +226,8 @@ page({
   </div>
 </section>
 
+<div class="wr-div">${wrist('red', '6 - 8 MAY')}</div>
+
 <section class="prog" data-bg="purple" aria-label="Programma">
   <div class="prog-grid">
     <div class="pcol" id="music" aria-labelledby="music-h">
@@ -236,6 +255,8 @@ page({
     </div>
   </div>
 </section>
+
+<div class="wr-div">${wrist('purple', 'VILVOORDE')}</div>
 
 <section class="sec practical" id="practical" data-bg="green" aria-labelledby="practical-h">
   <div class="pr-grid">
@@ -358,6 +379,7 @@ page({
     </div>
     ${days.map((d, i) => `
     <section class="day" id="day-${d.key}" role="tabpanel" aria-labelledby="tab-${d.key}" data-bg="${d.bg}" ${i ? 'hidden' : ''}>
+      ${wrist(d.key === 'do' ? 'green' : d.key === 'vr' ? 'red' : 'purple', d.key === 'do' ? 'THURSDAY' : d.key === 'vr' ? 'FRIDAY' : 'SATURDAY')}
       <div class="day-top"><h2 class="day-h display">${esc(d.long)}</h2><span class="stk day-stk" aria-hidden="true">${im(d.key === 'do' ? 'logo10' : d.key === 'vr' ? 'logo9' : 'logo9', '')}</span></div>
       <div class="slots">${d.slots.map(slotHtml).join('')}</div>
     </section>`).join('')}

@@ -260,8 +260,14 @@ window.addEventListener('pageshow', (e) => { if (e.persisted && !location.hash) 
       const fixed = { 3: 'orange', 4: 'magenta' };   /* kleur van het vaste buurstickertje */
       const statics = ['orange', 'teal', 'magenta'];  /* everything, is almost, something */
       const col = (s) => s.items[s.i].dataset.c;
+      const heroEl = $('.hero');
+      const BGS = [['#FF0030', 'red'], ['#9295FA', 'purple'], ['#28FA9A', 'green']];
+      let bgi = 0, bgName = 'red', moves = 0;
+      const setBg = () => { bgName = BGS[bgi][1]; heroEl.style.setProperty('--hb', BGS[bgi][0]); };
+      setBg();
       const ok = (k, c, strict) => {
         if (!c) return true;
+        if (c === bgName) return false;
         if (slots[k - 1] && col(slots[k - 1]) === c) return false;
         if (slots[k + 1] && col(slots[k + 1]) === c) return false;
         if (!strict) return true;
@@ -274,7 +280,7 @@ window.addEventListener('pageshow', (e) => { if (e.persisted && !location.hash) 
         for (const strict of [true, false, null]) {
           for (let d = 1; d < s.items.length; d++) {
             const n = (s.i + d) % s.items.length;
-            if (strict === null || ok(k, s.items[n].dataset.c, strict)) { show(s.items, s.i, n); s.i = n; return; }
+            if (strict === null || ok(k, s.items[n].dataset.c, strict)) { show(s.items, s.i, n); s.i = n; if (++moves % 8 === 0) { bgi = (bgi + 1) % BGS.length; setBg(); slots.forEach((q, x) => { if (col(q) === bgName && x !== k) next(x); }); } return; }
           }
         }
       };
