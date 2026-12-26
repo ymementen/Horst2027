@@ -261,7 +261,7 @@ window.addEventListener('pageshow', (e) => { if (e.persisted && !location.hash) 
       const statics = ['orange', 'teal', 'magenta'];  /* everything, is almost, something */
       const col = (s) => s.items[s.i].dataset.c;
       const heroEl = $('.hero');
-      const BGS = [['#FF0030', 'red'], ['#9295FA', 'purple'], ['#28FA9A', 'green']];
+      const BGS = [['#000', '']];
       let bgi = 0, bgName = 'red', moves = 0;
       const setBg = () => { bgName = BGS[bgi][1]; heroEl.style.setProperty('--hb', BGS[bgi][0]); };
       setBg();

@@ -177,7 +177,6 @@ const map = `
 
 const TW = { Day: 'green', Weekend: 'black', Camping: 'white' };
 const tierHtml = tiers.map((t) => `
-  ${wrist(TW[t.name] || 'green', t.name)}
   <div class="tier${t.hot ? ' hot' : ''}">
     <h4 class="display">${esc(t.name)}</h4>
     <p class="price display">${esc(t.price)}</p>
@@ -204,15 +203,10 @@ page({
       <div class="s s-six slap" style="animation-delay:.52s">${cyc(slot(4), '6 tot 8', '1.5/1', 'sync', true)}</div>
       <div class="s s-may slap" style="animation-delay:.58s">${cyc(slot(5), 'mei 2027', '1.6/1', 'sync', true)}</div>
     </div>
-    <div class="s-info">
-      <div class="s-left slap" style="animation-delay:.62s">
-        <p class="s-sub display">2027 · do vr za</p>
-        <div class="count" aria-label="Aftellen naar Horst 2027">
-          <span class="count-big display" id="cd-d">000</span>
-          <span class="count-sub"><b>DAGEN</b><span id="cd-t">00:00:00</span></span>
-        </div>
-        <p class="s-place display">Vilvoorde <span>Asiat park</span></p>
-      </div>
+    <div class="s-info slap" style="animation-delay:.62s">
+      <p class="i-stars">☆ ☆ ☆ <b>6 – 8 MAY 2027</b> ☆ ☆ ☆</p>
+      <p class="i-place">Vilvoorde ★ Asiat park</p>
+      <p class="i-count" aria-label="Aftellen naar Horst 2027"><span class="i-n" id="cd-d">000</span><span class="i-l">dagen</span><span class="i-t" id="cd-t">00:00:00</span></p>
     </div>
   </div>
 </section>
@@ -225,8 +219,6 @@ page({
     <p class="theme-text">${esc(site.theme.replace('Everything is almost something. ', ''))}</p>
   </div>
 </section>
-
-<div class="wr-div">${wrist('red', '6 - 8 MAY')}</div>
 
 <section class="prog" data-bg="purple" aria-label="Programma">
   <div class="prog-grid">
@@ -255,8 +247,6 @@ page({
     </div>
   </div>
 </section>
-
-<div class="wr-div">${wrist('purple', 'VILVOORDE')}</div>
 
 <section class="sec practical" id="practical" data-bg="green" aria-labelledby="practical-h">
   <div class="pr-grid">
@@ -379,7 +369,6 @@ page({
     </div>
     ${days.map((d, i) => `
     <section class="day" id="day-${d.key}" role="tabpanel" aria-labelledby="tab-${d.key}" data-bg="${d.bg}" ${i ? 'hidden' : ''}>
-      ${wrist(d.key === 'do' ? 'green' : d.key === 'vr' ? 'red' : 'purple', d.key === 'do' ? 'THURSDAY' : d.key === 'vr' ? 'FRIDAY' : 'SATURDAY')}
       <div class="day-top"><h2 class="day-h display">${esc(d.long)}</h2><span class="stk day-stk" aria-hidden="true">${im(d.key === 'do' ? 'logo10' : d.key === 'vr' ? 'logo9' : 'logo9', '')}</span></div>
       <div class="slots">${d.slots.map(slotHtml).join('')}</div>
     </section>`).join('')}
